@@ -128,6 +128,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem leads trash purge` w: Permanently delete a trashed lead with its tasks and activity (NOT reversible); refused while an est...
 - `esteem leads merge` w: Merge a duplicate lead into a primary (the duplicate is archived)
 - `esteem leads report` r: The funnel: conversion between stages, deals in work, and aging
+- `esteem leads people` r: The members a lead may name as responsible: id, name, title (a Deals reader's roster)
 - `esteem leads stages list` r: List the org's lead stages in pipeline order
 - `esteem leads stages create` w: Add a stage
 - `esteem leads stages update` w: Rename a stage and/or change its color
