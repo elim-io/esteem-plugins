@@ -4,20 +4,13 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 
 - `esteem estimates list` r: List estimates with optional filters
 - `esteem estimates get` r: Get one estimate's header, notes, and graph-size summary
+- `esteem estimates held` r: The rows its live documents hold: a write of their money or scope is refused until the document is r...
 - `esteem estimates create` w: Create a new estimate (v1, draft) for a company
 - `esteem estimates build` w disk: Build the resource pool + task groups + templates from one TOML spec in a single call — the fast pat...
 - `esteem estimates edit` w disk: Edit an EXISTING estimate from one TOML patch — resources/periods/ stages/plan/cells upserted by hum...
 - `esteem estimates snapshot` r: Dump the whole editable state as ONE round-trippable TOML — edit it locally, then `apply` (ADR-0309)
 - `esteem estimates apply` w disk: Desired state: diff an edited snapshot against the live estimate and execute only the changes (rows ...
-- `esteem estimates update` w: Update header fields (name, company, legal entity, currency, tax, discount, locale)
-- `esteem estimates status` w: Set the status of one or many estimates (`--to` a status or a kind). A sent or approved estimate is ...
-- `esteem estimates statuses list` r: List the statuses in order, with their kind and how many estimates are on each
-- `esteem estimates statuses add` w: Add a status of a kind
-- `esteem estimates statuses rename` w: Rename a status
-- `esteem estimates statuses color` w: Change a status's colour (one of the stage palette)
-- `esteem estimates statuses kind` w: Change what a status means; the last of its kind cannot change
-- `esteem estimates statuses rm` w: Remove a status, moving its estimates to another first
-- `esteem estimates statuses reorder` w: Put the given statuses first, in this order; the rest follow as they were
+- `esteem estimates update` w: Update header fields (name, company, currency, discount, locale). An estimate has no status of its o...
 - `esteem estimates archive` w: Archive an estimate (reversible)
 - `esteem estimates restore` w: Restore a previously archived estimate
 - `esteem estimates delete` w: Move an estimate to the trash (reversible for 30 days — see `trash`); `archive` is the lifecycle and...
@@ -25,8 +18,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem estimates trash restore` w: Take an estimate out of the trash, as it was (archived stays archived)
 - `esteem estimates trash purge` w: Permanently delete a trashed estimate with its plan, pool, exports and events (NOT reversible)
 - `esteem estimates duplicate` w: Duplicate into a standalone copy (its own chain) — `versions create` is the same-lineage branch inst...
-- `esteem estimates notes get` r: Read both notes fields
-- `esteem estimates notes set` w: Set one or both notes fields
+- `esteem estimates notes get` r: Read the private notes
+- `esteem estimates notes set` w: Set the private notes
 - `esteem estimates brief get` r: Read the estimate's brief answers (question key -> answer)
 - `esteem estimates brief set` w: Set brief answers by question key (merges over the current set)
 - `esteem estimates brief config get` r: Read the org's question set
