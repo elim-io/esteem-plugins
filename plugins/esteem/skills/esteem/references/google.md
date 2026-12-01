@@ -25,6 +25,15 @@ batch = "`sheets batch <id> @requests.json`: raw spreadsheets.batchUpdate; takes
 entered = "writes default to USER_ENTERED so `=FORMULA()`, numbers and dates parse; `--raw` stores strings literally"
 types = "TSV input makes every cell a string (USER_ENTERED interprets it); use JSON 2D input when you need explicit numbers/bools"
 
+[model]  # a spreadsheet that is a model (a financial model, a forecast, many tabs of formulas): read it as one, never range by range
+map = "`sheets model <id>`: the whole file in one look - each tab, its sections, its lines (`*` = a line of values), the tabs it reads; read once a version (two calls), then from `~/.cache/esteem/sheets` (one small call); `--fresh` reads again"
+tab = "`sheets model <id> \"P&L\"`: the tab's lines, each its formula once for its run of columns over names: `Выручка [₽] J:BQ =SUM({Выручка/Подписка Week}:{Выручка/Pro})`; the run most lines share (the years) said once on top; `--values` adds each line's shown values, `--cols BS:BX` narrows them"
+line = "`sheets model <id> \"P&L!Выручка\"`: one line - its runs with the first cell in A1, its values by column title, what it reads, who reads it"
+find = "`sheets model <id> --find LTV`: the lines whose name or section holds the words, every tab"
+names = "`{Line}` the same column, `{Tab!Line}` another tab, `{@}` its own row, `[-1]` a column left, `[$D]` a fixed column, `[$J:$BQ]` a span of one row, `{A}:{B}` the rows between; a label twice in a tab reads `Section/Label`, then `Label r72`; no label `r72`; `Sep-26..Aug-31 (x60)` = rows of one formula, `↓` = moves down the block (`K↓:BQ` starts a column later each row), `1→` = a number counting up cell by cell"
+set = "`sheets set <id> \"P&L!Выручка\" \"=SUM({Выручка/Подписка Week}:{Выручка/Pro})\" --dry-run`: shows was, now and the first and last cell in A1; without `--dry-run` writes the line's run (or `--cols J:K`) in one request, reads every tab again, prints the changed cells by tab, the new error cells and the changes on dashboard or checks tabs; a new error cell puts the old cells back and exits 1 (`--keep` keeps it); a value instead of a formula fills the cells (a value line: `sheets set <id> \"Assumptions!Горизонт\" 48`)"
+flow = "read the map, then the tab, then write by names with `--dry-run` first; one line of rows of one formula is written row by row (`set` names one row)"
+
 [docs]
 read = "`docs read <id>`: plain text (`--json` for structure)"
 append = "`docs append <id> \"text to add\"`: add to the end"

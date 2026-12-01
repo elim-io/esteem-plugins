@@ -62,6 +62,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem google sheets create` w: Create a new spreadsheet
 - `esteem google sheets add-tab` w: Add a tab/sheet
 - `esteem google sheets batch` w: Raw spreadsheets.batchUpdate (REQUESTS = JSON array/body, @file or `-`)
+- `esteem google sheets model` r: The file as a model: no WHAT = the map, a tab = its lines over names, Tab!Line = one line
+- `esteem google sheets set` w: One line's formula over its run of columns in one write, then the file checked; `{Line}` names a lin...
 - `esteem google docs read` r: Read document text (or full JSON with --json)
 - `esteem google docs append` w: Append text to the end. TEXT = literal, @file or `-`
 - `esteem google docs replace` w: Replace all occurrences of FIND with REPLACEMENT
