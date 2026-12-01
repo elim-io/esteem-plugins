@@ -76,6 +76,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem google drive share` w: Grant access. Scope flags: --user (private), --domain (org), --anyone (all)
 - `esteem google drive ls` r: List a folder (id or folder URL) → id, kind, name, url; folders first
 - `esteem google drive perms` r: List who has access → permId, type, role, who
+- `esteem google drive comments` r: Comments of a Doc/Sheet with their replies: author, a Sheet's cell and line, quoted text, content; o...
 - `esteem google drive rm` w: Delete a file: default trashes it; --hard deletes permanently
 - `esteem google calendar list` r: Calendars on your list → id, summary, accessRole, primary, timeZone
 - `esteem google calendar events` r: Events, recurring ones expanded, by start → id, start, end, summary, status, transparency; --json: w...

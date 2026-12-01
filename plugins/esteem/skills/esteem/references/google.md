@@ -32,6 +32,7 @@ line = "`sheets model <id> \"P&L!Выручка\"`: one line - its runs with the
 find = "`sheets model <id> --find LTV`: the lines whose name or section holds the words, every tab"
 names = "`{Line}` the same column, `{Tab!Line}` another tab, `{@}` its own row, `[-1]` a column left, `[$D]` a fixed column, `[$J:$BQ]` a span of one row, `{A}:{B}` the rows between; a label twice in a tab reads `Section/Label`, then `Label r72`; no label `r72`; `Sep-26..Aug-31 (x60)` = rows of one formula, `↓` = moves down the block (`K↓:BQ` starts a column later each row), `1→` = a number counting up cell by cell"
 set = "`sheets set <id> \"P&L!Выручка\" \"=SUM({Выручка/Подписка Week}:{Выручка/Pro})\" --dry-run`: shows was, now and the first and last cell in A1; without `--dry-run` writes the line's run (or `--cols J:K`) in one request, reads every tab again, prints the changed cells by tab, the new error cells and the changes on dashboard or checks tabs; a new error cell puts the old cells back and exits 1 (`--keep` keeps it); a value instead of a formula fills the cells (a value line: `sheets set <id> \"Assumptions!Горизонт\" 48`)"
+comments = "before reworking a model read what people asked of it: `drive comments <id>` names each comment's line ([drive] comments)"
 flow = "read the map, then the tab, then write by names with `--dry-run` first; one line of rows of one formula is written row by row (`set` names one row)"
 
 [docs]
@@ -50,6 +51,7 @@ middle = "there is no \"insert markdown into the middle of an existing doc\" pri
 find = "`find \"Q3 Budget\"`: prints id, kind, name, url (also `drive find …`); `find \"Roadmap\" --type doc` filters, sheet | doc | vid"
 vids = "Google Vids (docs.google.com/videos/d/<id>) are Drive files of kind `vid`: `find \"Recording\" --type vid`, `drive share|perms|rm` take their id or link; no editing API, the content is not readable"
 ls = "`drive ls https://drive.google.com/drive/folders/<id>`: a folder by id or folder URL, `root` = My Drive; prints id, kind, name, url; folders first, `--limit 100`"
+comments = "`drive comments <id>`: the open comments of a Doc or a Sheet with their replies (`--all` adds resolved ones): `[id] author · Выручка!AB22 Реклама брендов [Jan 29]`, `> the text it quoted`, the comment, `  ↳ author: reply`; a Sheet's cell comes from its xlsx export (no API gives it) and is named as `sheets model` names lines; a Doc's place is its quoted text; `--json` = Drive's fields plus `cell`, `line`, `column`"
 share = "`drive share <id> [scope] [--role R] [--notify]`: scope = who, `--role` = how; `<id>` is id or URL"
 anyone = "`share <id> --anyone`: ALL, anyone with the link"
 domain = "`share <id> --domain acme.co`: ORGANIZATION, the whole domain"
