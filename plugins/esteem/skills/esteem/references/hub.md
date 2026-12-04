@@ -3,7 +3,9 @@
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
 - `esteem home` r: Home (`HomeService.GetHome`): the four figures of a period and the four short lists - money, my task...
-- `esteem history` r: The history of versions (`HistoryService.ListHistory`): who changed what of one entity, a person's r...
+- `esteem history` r: The history of versions (`HistoryService.ListHistory`): who changed what of one entity, newest first
+- `esteem revisions list` r: The text's newest 50 revisions: when, why, who, the version, the text's first line
+- `esteem revisions restore` w: Put a revision's text back, merged with what was typed since `--base-version`
 - `esteem members list` r: List members: who they are, what their role bypasses, and what they can reach
 - `esteem members get` r: Get one member by user id, with every per-resource grant
 - `esteem members whoami` r: Show the member this CLI is logged in as (needs no admin right)
