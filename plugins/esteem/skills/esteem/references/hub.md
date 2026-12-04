@@ -37,7 +37,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem kb list` r: Articles newest edit first: the published ones and the drafts you may read
 - `esteem kb get` r: An article's Markdown on stdout (`> a.md`), what it is on stderr; --json for all of it
 - `esteem kb create` w: A new draft of yours in a collection
-- `esteem kb edit` w: Change an article - yours, or any as an editor: only what you pass changes
+- `esteem kb edit` w: Change an article - yours, or any as an editor: only what you pass changes; its text is sent with th...
 - `esteem kb move` w: Move an article to another collection
 - `esteem kb publish` w: Publish a draft: every member with the Hub reads it
 - `esteem kb unpublish` w: Back to a draft
