@@ -1,10 +1,10 @@
 ```toml
-[notion]  # `esteem notion`, part of the `esteem` CLI; over the connector `esteem_apps_read` and `esteem_apps_write`
+[notion]  # `esteem apps notion`, part of the `esteem` CLI; over the connector `esteem_apps_read` and `esteem_apps_write`
 auth = "the person's own Notion connection, through the server: `esteem apps connect notion` gives the link once; it reaches the pages chosen at that connect; no token on the machine (ADR-0710)"
 links = "any Notion link works wherever a page or database is asked for (`?v=` view links and `?p=` peek links too)"
 output = "compact text; anything over 30 KB goes to a file and the command prints its path: Read that file"
 me = "`me`: who the connection is"
-cmd = "commands are written without the leading `esteem notion` (`get <link>` = `esteem notion get <link>`)"
+cmd = "commands are written without the leading `esteem apps notion` (`get <link>` = `esteem apps notion get <link>`)"
 
 [read]
 get = "`get <link>`: page title, row properties, Markdown (file links cut short), ALL comments (or \"none\")"

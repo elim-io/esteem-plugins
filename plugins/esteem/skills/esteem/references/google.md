@@ -1,7 +1,7 @@
 ```toml
-[google]  # `esteem google`, part of the `esteem` CLI: Sheets, Docs, Drive, Calendar; over the connector `esteem_apps_read` and `esteem_apps_write`
+[google]  # `esteem apps google`, part of the `esteem` CLI: Sheets, Docs, Drive, Calendar; over the connector `esteem_apps_read` and `esteem_apps_write`
 auth = "the person's own Google connection, through the server: `esteem apps connect google` gives the link once; no token on the machine (ADR-0710)"
-cmd = "commands are written without the leading `esteem google` (`sheets tabs <id>` = `esteem google sheets tabs <id>`)"
+cmd = "commands are written without the leading `esteem apps google` (`sheets tabs <id>` = `esteem apps google sheets tabs <id>`)"
 output = "compact TSV/text by default (tabs between cells, newline between rows; no JSON noise), saves context tokens; `--json` on any command gives raw Google JSON"
 id = "`<id>` accepts a bare id or a full Google URL (`…/d/<ID>/edit`)"
 inputs = "`VALUES` / `REQUESTS` / `TEXT` accept an inline string, `@file`, or `-` (stdin)"

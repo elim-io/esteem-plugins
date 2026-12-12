@@ -1,9 +1,9 @@
 ```toml
-[slack]  # `esteem slack`, part of the `esteem` CLI; over the connector `esteem_apps_read` and `esteem_apps_write`
+[slack]  # `esteem apps slack`, part of the `esteem` CLI; over the connector `esteem_apps_read` and `esteem_apps_write`
 auth = "the person's own Slack connection, through the server: `esteem apps connect slack` gives the link once; no token on the machine (ADR-0710)"
 output = "compact text: one line per message, names instead of ids, dates in the person's time zone; `--json` on any command gives the raw Slack JSON"
 whoami = "`whoami`: who the connection belongs to and the time zone used for output"
-cmd = "commands are written without the leading `esteem slack` (`read ...` = `esteem slack read ...`)"
+cmd = "commands are written without the leading `esteem apps slack` (`read ...` = `esteem apps slack read ...`)"
 
 [read]
 channel = "`read '#finance'`: newest 50, oldest first"
@@ -16,7 +16,7 @@ threads = "`read '#general' --threads`: each thread's replies printed under its 
 links = "`read '#general' --links`: each message ends with its permalink"
 info = "`info '#general'`: topic, purpose, creator, members, canvases, pins, bookmarks"
 replies = "a message with replies prints `↳ 5 replies, last 15:10 → read C0…/1760…`: run exactly that to open the thread, or read the channel with `--threads`"
-files = "files show as `[file F0… name.pdf pdf 240 KB]`; a Google Drive file shared into Slack as `[gdrive name https://drive.google.com/…]`: Slack has only the link, open it with `esteem google`"
+files = "files show as `[file F0… name.pdf pdf 240 KB]`; a Google Drive file shared into Slack as `[gdrive name https://drive.google.com/…]`: Slack has only the link, open it with `esteem apps google`"
 bots = "bot posts (alerts, form leads, Better Stack) print their full blocks, not just the notification line"
 big = "big reads go to a file and get Read from there, not dumped into the conversation"
 
