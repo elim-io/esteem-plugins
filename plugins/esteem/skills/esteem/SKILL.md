@@ -43,7 +43,8 @@ them: read `references/files.md` first.
 - A write: `--dry-run` first (nothing sent), then `--yes` once the person agrees. Never a shell loop of
   single calls: use the command's `--file`, `apply` or `bulk` form.
 - Every command of a section, one line each: `references/finance.md`, `references/deals.md`,
-  `references/projects.md`, `references/meetings.md`, `references/hub.md`, `references/apps.md`.
+  `references/projects.md`, `references/meetings.md`, `references/hub.md`, `references/apps.md`,
+  `references/station.md`.
 - The know-how of a pillar (flows, ids, gotchas): `esteem cheatsheet <pillar>` - long; read it before a
   multi-step job in that pillar, not for one lookup.
 
@@ -61,12 +62,23 @@ and gives the link for one that is not. A service not connected or needing a rec
 line with the link, hand it to the person as it stands. Read the reference before the first call: `references/slack.md`,
 `references/notion.md`, `references/google.md`.
 
+## Generating
+
+Images under a lease of the person's project, the models and their prices, the month's spend, predict (where people
+look on a picture): read `references/generate.md` before the first paid run.
+
 ## Elapse
 
 The person's tracked time from Elapse on their Mac, as the Mac sent it: `esteem elapse today`,
 `esteem elapse report --range week` ("what did I work on this week"), `esteem elapse uncategorized`,
 `esteem elapse export --json`; over the connector in `esteem_apps_read`. Only the person's own. Not
 connected: the error says to connect it in Elapse (AI & CLI, Connect to Esteem); hand that line on.
+
+## Feedback
+
+What got in the way, what misled, what would be better, about Esteem itself: `esteem feedback "<text>"`
+(`--picture <file>` up to four, `--place <command or page>`); it prints the Linear issue (`ELIM-123`). Say it when
+it happens, in plain words; no `--yes`.
 
 ## When it fails
 
