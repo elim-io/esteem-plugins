@@ -4,8 +4,8 @@ description: >-
   Esteem (app.esteem.team), the studio's platform, via the `esteem` CLI or connector: tasks, time, estimates. A
   project: "что открыто в проекте", "что по проекту", status, open tasks, #handle, prj_. Past calls, `esteem work meetings`
   FIRST: звонок, созвон, колл, зум, встреча, митинг, планёрка, синк, демо, транскрипт, "что обсуждали", "о чём
-  договорились", "что говорил X", meeting, recording. Deals: смета, лид, клиент, catalog, PDF; Finance, Projects (pm),
-  Hub, задачи. `esteem dock <service> <method>`: слак, slack, slack.com/archives, "прочитай тред", "напиши в слак",
+  договорились", "что говорил X", meeting, recording. Deals: смета, лид, клиент, catalog, PDF; Finance, Work, Org,
+  задачи. `esteem dock <service> <method>`: слак, slack, slack.com/archives, "прочитай тред", "напиши в слак",
   search, post, react; ноушн, notion.so, page, database, comments, "обнови статус", "переверстай", pull/push;
   таблица, гугл док, папка на диске, календарь, Sheets, Docs, Drive, Calendar.
   Generating (Station): сгенерируй, нарисуй, картинка, видео, озвучка; generate, draw, edit image, video clip,
