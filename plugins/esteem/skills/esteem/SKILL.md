@@ -16,7 +16,7 @@ description: >-
 # Esteem
 
 Two doors, one command set: the `esteem` CLI where there is a shell (Claude Code), or the connector's tools
-`esteem_<section>_read|write` (sections: finance, deals, projects, meetings, hub, apps) whose `args` is the
+`esteem_<section>_read|write` (sections: finance, deals, work, org, dock, station) whose `args` is the
 same argv without `esteem`. Production, real money: read freely, write only what the person asked for.
 
 ## Enter a project (do this first, one call)
@@ -46,7 +46,7 @@ them: read `references/files.md` first.
 - A write: `--dry-run` first (nothing sent), then `--yes` once the person agrees. Never a shell loop of
   single calls: use the command's `--file`, `apply` or `bulk` form.
 - Every command of a section, one line each: `references/finance.md`, `references/deals.md`,
-  `references/projects.md`, `references/meetings.md`, `references/hub.md`, `references/apps.md`,
+  `references/work.md` (tasks, projects, time, the recorded calls), `references/org.md`, `references/dock.md`,
   `references/station.md`.
 - The know-how of a pillar (flows, ids, gotchas): `esteem cheatsheet <pillar>` - long; read it before a
   multi-step job in that pillar, not for one lookup.
@@ -61,8 +61,8 @@ transcript is about 20,000 tokens, so the whole one last.
 
 The person's own connections, through the server, in one grammar: `esteem dock find "<what to do>"` names the
 method with the line to run, `esteem dock <service> <method> key=value` runs it (a write with `--yes`),
-`esteem dock <service> guide` is the service's short guide; over the connector in `esteem_apps_read` and
-`esteem_apps_write`. `esteem_connections` or `esteem dock list` says which are connected and gives the link for
+`esteem dock <service> guide` is the service's short guide; over the connector in `esteem_dock_read` and
+`esteem_dock_write`. `esteem_connections` or `esteem dock list` says which are connected and gives the link for
 one that is not. Read `references/services.md` before the first call.
 
 ## Generating
@@ -83,7 +83,7 @@ music, a PDF and predict. Then the part of the job:
 The person's tracked time from Elapse on their Mac, as the Mac sent it, a service like the rest:
 `esteem dock elapse today`, `esteem dock elapse report range=week` ("what did I work on this week"),
 `esteem dock elapse uncategorized`, `esteem dock elapse export json=true`; over the connector in
-`esteem_apps_read`. Only the person's own. Not connected: the error says to connect it in Elapse (AI & CLI,
+`esteem_dock_read`. Only the person's own. Not connected: the error says to connect it in Elapse (AI & CLI,
 Connect to Esteem); hand that line on.
 
 ## Feedback

@@ -11,9 +11,6 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem station skills history` r: A skill's kept versions, newest first
 - `esteem station skills run` w machine: Run a recipe on this machine: `<skill>/<recipe>`, a skill with one recipe, or a local .toml; checked...
 - `esteem station skills rm` w: A skill deleted with its versions (its author, an Owner or Admin)
-- `esteem station skills requests` r: The requests to publish that wait (Owners and Admins); with a name, what it would publish
-- `esteem station skills approve` w: A request published as you read it (Owners and Admins)
-- `esteem station skills decline` w: A request declined (Owners and Admins), or your own taken back
 - `esteem station brands list` r: The organisation's brands, or one project's (`--project prj_...`)
 - `esteem station brands show` r: One brand: its project, folder, kit, colours, logos and fonts
 - `esteem station brands new` w: A new brand
@@ -26,5 +23,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem station settings keys delete` w: Delete a key (`pky_`)
 - `esteem station settings limits list` r: The limits you see, broadest first
 - `esteem station settings limits set` w: Set one target's limit whole
-- `esteem station requests list` r: Airlock's requests: yours, and as a decider (an admin, a team lead) the others' of seven days
-- `esteem station requests decide` w: Approve (`--approve`) or decline a pending request that is not yours
+- `esteem station requests list` r: The requests: yours, and as a decider (an admin, a team lead) the others' of seven days
+- `esteem station requests show` r: One request; a skill's with every file it would publish
+- `esteem station requests approve` w: Approve a pending request that is not yours
+- `esteem station requests decline` w: Decline a pending request that is not yours
