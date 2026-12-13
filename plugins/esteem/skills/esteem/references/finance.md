@@ -2,98 +2,100 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem finance directory` r: Every Finance directory in one call: id + name for bank accounts, counterparties, category groups + ...
-- `esteem finance report month` r: The closed-month report: figures on stdout, the readiness gate on stderr, a NON-ZERO exit when a che...
-- `esteem finance report check` r: ONE readiness check, with the RECORDS behind it — the audit loop's own command. Give it check codes ...
-- `esteem finance transactions list` r: List transactions with optional filters
-- `esteem finance transactions facets` r: Distinct filter values present in the scoped set (for populating filters)
-- `esteem finance transactions get` r: Get one transaction by id
-- `esteem finance transactions create` w: Record one actual payment
-- `esteem finance transactions apply` w disk: Apply an edited `transactions list` TSV: update changed rows, create id-less ones
-- `esteem finance transactions update` w: Update fields on one transaction (requires --yes/--confirm)
-- `esteem finance transactions trash` w: Move one transaction to the trash (reversible; refuses while matched — see --unlink-matches)
-- `esteem finance transactions restore` w: Restore a trashed transaction (the record only — matches do not come back)
-- `esteem finance transactions purge` w: Permanently purge one trashed transaction (hard delete)
-- `esteem finance transactions transfer create` w: Create an internal transfer (outflow on --from + inflow on --to)
-- `esteem finance transactions transfer update` w: Change a transfer: both legs in one write, a refusal stores neither
-- `esteem finance transactions transfer split` w: Detach a transfer pair into two independent transactions
-- `esteem finance transactions transfer merge` w: Link two existing opposite-direction transactions into a transfer
-- `esteem finance transactions match` w: Replace a transaction's obligation-line matches (--alloc set)
-- `esteem finance transactions unmatch` w: Clear all of a transaction's matches
-- `esteem finance obligations list` r: List obligations with optional filters
-- `esteem finance obligations facets` r: Distinct filter values present in the scoped set
-- `esteem finance obligations get` r: Get one obligation by id (with its lines + paid_amount)
-- `esteem finance obligations create` w: Create a planned payment (one or more --line)
-- `esteem finance obligations update` w: Update one obligation (scalars + optional --replace-lines)
+- `esteem finance directory` r: Every id and name Finance uses, in one call - start here
+- `esteem finance report month` r: A closed month: the figures, and the checks that say if they hold
+- `esteem finance report check` r: One check of a month with the records behind it
+- `esteem finance report free-cash` r: Free cash by month: the forecast less the float, its low point, by account
+- `esteem finance report dashboard` r: The dashboard's figures: income, expense, profit and their sources
+- `esteem finance transactions list` r: The transactions, with filters by account, counterparty, dates, match
+- `esteem finance transactions get` r: One transaction by id
+- `esteem finance transactions create` w: Record one payment that happened
+- `esteem finance transactions update` w: Change one transaction's fields
+- `esteem finance transactions apply` w disk: Send an edited `transactions list` back: changed rows updated, id-less created
+- `esteem finance transactions delete` w: Move a transaction to the trash; a matched one needs --unlink-matches
+- `esteem finance transactions trash list` r: The deleted transactions; the filters of `list` narrow them
+- `esteem finance transactions trash restore` w: Bring a deleted transaction back (its matches do not come back)
+- `esteem finance transactions trash purge` w: Remove a deleted transaction for good, with its matches
+- `esteem finance transactions filters` r: The values each filter of `list` can take in the data you see
+- `esteem finance transfers create` w: Record a transfer: an outflow on --from and an inflow on --to
+- `esteem finance transfers update` w: Change a transfer: both legs in one write, a refusal stores neither
+- `esteem finance transfers split` w: Split a transfer into two independent transactions
+- `esteem finance transfers merge` w: Join two opposite transactions into one transfer
+- `esteem finance obligations list` r: The planned payments, with filters by counterparty, dates, status
+- `esteem finance obligations get` r: One obligation with its lines and what is paid of it
+- `esteem finance obligations create` w: Plan a payment: one or more --line
+- `esteem finance obligations update` w: Change one obligation: its fields, or its lines with --replace-lines
 - `esteem finance obligations duplicate` w: Copy an obligation into a fresh unpaid one
-- `esteem finance obligations trash` w: Move one obligation to the trash (reversible; refuses while matched — see --unlink-matches)
-- `esteem finance obligations restore` w: Restore a trashed obligation (the record only — matches do not come back)
-- `esteem finance obligations purge` w: Permanently purge one trashed obligation (hard cascade)
-- `esteem finance obligations refund apply` w: Apply a refund obligation against the obligation it refunds
-- `esteem finance obligations refund remove` w: Clear a refund's application (the repair path)
-- `esteem finance matching get` r: Show a transaction's matches + residual (amount − matched)
-- `esteem finance matching set` w: Replace a transaction's whole match set (--alloc line=amount[:notes])
-- `esteem finance matching add` w: Allocate one obligation line onto a transaction (partial ok)
-- `esteem finance matching remove` w: Drop one allocation (by --line or --match id)
+- `esteem finance obligations refund set` w: Set a refund obligation against the obligation it refunds
+- `esteem finance obligations refund remove` w: Take a refund off the obligation it was set against
+- `esteem finance obligations delete` w: Move an obligation to the trash; a matched one needs --unlink-matches
+- `esteem finance obligations trash list` r: The deleted obligations; the filters of `list` narrow them
+- `esteem finance obligations trash restore` w: Bring a deleted obligation back (its matches do not come back)
+- `esteem finance obligations trash purge` w: Remove a deleted obligation for good, with its lines and matches
+- `esteem finance obligations filters` r: The values each filter of `list` can take in the data you see
+- `esteem finance matching get` r: A transaction's matches and what of it is left unmatched
+- `esteem finance matching set` w: Replace a transaction's whole match set: --alloc line=amount[:notes]
+- `esteem finance matching add` w: Match one obligation line to a transaction, in part or whole
+- `esteem finance matching remove` w: Drop one match, by --line or --match id
 - `esteem finance matching clear` w: Clear all of a transaction's matches
-- `esteem finance cashflow pivot` r: The cashflow pivot: by week, month, quarter or year and any grouping; obligations, transactions, FX
-- `esteem finance cashflow cell` r: Drill one pivot cell down to its obligations
-- `esteem finance cashflow freecash` r: Free cash by month: the forecast less the pass-through float, its lowest point, per account
-- `esteem finance cashflow facets` r: Distinct filter values present in the scoped data
+- `esteem finance cashflow show` r: Money by week, month, quarter or year, grouped any way; plan and fact
+- `esteem finance cashflow drill` r: The obligations behind one cell of `show`
+- `esteem finance cashflow filters` r: The values each filter of `show` can take in the data you see
 - `esteem finance cashflow views list` r: List saved views
 - `esteem finance cashflow views create` w: Create a saved view
 - `esteem finance cashflow views update` w: Update a saved view
 - `esteem finance cashflow views delete` w: Delete a saved view
 - `esteem finance cashflow views reorder` w: Reorder saved views (every id, once, in the desired order)
-- `esteem finance counterparties list` r: List counterparties with optional filters
-- `esteem finance counterparties facets` r: Types present in the scoped set (for the filter dropdown)
-- `esteem finance counterparties get` r: Get one counterparty (optionally with --stats)
-- `esteem finance counterparties create` w: Create a counterparty
-- `esteem finance counterparties update` w: Update a counterparty
-- `esteem finance counterparties apply` w disk: Apply an edited `counterparties list` TSV: update changed rows, create id-less ones
-- `esteem finance counterparties close` w: Close a counterparty: retire it from new use, reversible with `reopen`; it keeps every transaction, ...
-- `esteem finance counterparties reopen` w: Reopen a closed counterparty. Alias: `restore`
-- `esteem finance counterparties delete` w: Delete a counterparty for good — refused while any transaction or obligation points at it; no reassi...
-- `esteem finance counterparties stats` r: Per-counterparty stats (inflow/outflow/monthly avg/tx)
-- `esteem finance counterparties ledger` r: The counterparty-scoped cashflow ledger
+- `esteem finance counterparties list` r: The counterparties, with filters; --stats their money rollup
+- `esteem finance counterparties get` r: One counterparty; --stats adds its inflow, outflow and monthly average
+- `esteem finance counterparties create` w: Add a counterparty
+- `esteem finance counterparties update` w: Change a counterparty's fields
+- `esteem finance counterparties apply` w disk: Send an edited `counterparties list` back: changed rows updated, id-less created
+- `esteem finance counterparties close` w: Close a counterparty: out of new use, every record kept; `reopen` undoes it
+- `esteem finance counterparties reopen` w: Reopen a closed counterparty
+- `esteem finance counterparties purge` w: Remove a counterparty for good; refused while anything points at it
+- `esteem finance counterparties ledger` r: One counterparty's money by period: what is planned and what was paid
 - `esteem finance counterparties types get` r: Read the counterparty-type config
 - `esteem finance counterparties types set` w disk: Replace the whole config from a TOML file
-- `esteem finance categories list` r: List categories (--groups for the category-group table instead)
-- `esteem finance categories apply` w disk: Apply an edited `categories list` TSV: update changed rows, create id-less ones
-- `esteem finance categories create-group` w: Create a category group
-- `esteem finance categories update-group` w: Update a category group
-- `esteem finance categories trash-group` w: Delete a category group — refused while it still holds live categories (no cascade)
-- `esteem finance categories restore-group` w: Restore a deleted category group (its deleted categories stay deleted)
-- `esteem finance categories reorder-groups` w: Put the category groups in this order (the Categories page and the pickers follow)
-- `esteem finance categories reorder` w: Put a group's categories in this order: `reorder --group <id> <ids...> --yes`
-- `esteem finance categories create-category` w: Create a category
-- `esteem finance categories update-category` w: Update a category
-- `esteem finance categories move-category` w: Move a category to another group (reparent)
-- `esteem finance categories trash-category` w: Delete a category — refused while obligation lines point at it; see --reassign-to
-- `esteem finance categories restore-category` w: Restore a deleted category (its group must be live)
-- `esteem finance accounts list` r: List bank accounts (filter with --entity)
-- `esteem finance accounts get` r: Get one bank account
-- `esteem finance accounts create` w: Create a bank account (finance-admin)
-- `esteem finance accounts update` w: Update a bank account, incl. the OPEN/CLOSED status column via --status (finance-admin)
-- `esteem finance accounts close` w: Close a bank account: retire it from new use, reversible with `reopen`; it stays on every transactio...
-- `esteem finance accounts reopen` w: Reopen a closed bank account (finance-admin). Alias: `restore`
-- `esteem finance accounts delete` w: Delete a bank account for good — refused while ANYTHING references it, and refused again while it st...
-- `esteem finance accounts balances` r: Per-account native-currency balances (closed hidden, as in `list`)
-- `esteem finance entities list` r: List finance entities (a Deals member without Finance reads every name; a scoped Finance member the ...
-- `esteem finance entities get` r: Get one finance entity by id
-- `esteem finance entities create` w: Create a finance entity (finance-admin)
-- `esteem finance entities update` w: Update a finance entity (finance-admin)
-- `esteem finance entities close` w: Close a finance entity: retire it from new use, reversible with `reopen`; its accounts, companies an...
-- `esteem finance entities reopen` w: Reopen a closed finance entity (finance-admin). Alias: `restore`
-- `esteem finance entities delete` w: Delete a finance entity for good — refused while any bank account, company or estimate points at it;...
-- `esteem finance entities set-default` w: Make this entity the org's single default (finance-admin)
-- `esteem finance currencies config` r: Show the currency config (base + enabled + last fetch)
-- `esteem finance currencies coverage` r: Per-target rate coverage (earliest/latest/count)
-- `esteem finance currencies rates` r: Convert `--pair <from>:<date>` into `--to`
-- `esteem finance currencies refresh` w: Read the rates of the seven days to today from Frankfurter again (finance-admin)
-- `esteem finance currencies backfill` w: Backfill per-date history for a range (finance-admin)
-- `esteem finance currencies enable` w: Enable a currency (finance-admin)
-- `esteem finance currencies disable` w: Disable a currency (finance-admin)
-- `esteem finance currencies base` w: Set the base currency (finance-admin)
-- `esteem finance currencies set-rate` w: Set a manual rate override (finance-admin)
-- `esteem finance dashboard get` r: Get the finance dashboard aggregate
+- `esteem finance counterparties filters` r: The types present in the data you see, for the type filter of `list`
+- `esteem finance categories list` r: The categories, each with its group, direction and section
+- `esteem finance categories create` w: Add a category to a group
+- `esteem finance categories update` w: Change a category's name, direction, section, group or order
+- `esteem finance categories move` w: Move a category to another group
+- `esteem finance categories delete` w: Move a category to the trash; lines pointing at it need --reassign-to
+- `esteem finance categories reorder` w: Put a group's categories in this order: --group <id> <ids...>
+- `esteem finance categories apply` w disk: Send an edited `categories list` back: changed rows updated, id-less created
+- `esteem finance categories trash list` r: The deleted categories
+- `esteem finance categories trash restore` w: Bring a deleted category back (its group must be live)
+- `esteem finance categories groups list` r: The category groups, in order
+- `esteem finance categories groups create` w: Add a category group
+- `esteem finance categories groups update` w: Change a group's name, direction, section or order
+- `esteem finance categories groups delete` w: Move a group to the trash; refused while it holds live categories
+- `esteem finance categories groups reorder` w: Put the groups in this order; the page and the pickers follow
+- `esteem finance categories groups trash list` r: The deleted groups
+- `esteem finance categories groups trash restore` w: Bring a deleted group back (its deleted categories stay deleted)
+- `esteem finance accounts list` r: The bank accounts; --entity narrows them to one legal entity
+- `esteem finance accounts get` r: One bank account
+- `esteem finance accounts create` w: Add a bank account [finance admin]
+- `esteem finance accounts update` w: Change a bank account's fields [finance admin]
+- `esteem finance accounts close` w: Close an account: out of new use, its records kept [finance admin]
+- `esteem finance accounts reopen` w: Reopen a closed bank account [finance admin]
+- `esteem finance accounts purge` w: Remove an account for good; refused while used or holding money [finance admin]
+- `esteem finance accounts balances` r: Each open account's balance in its own currency
+- `esteem finance legal-entities list` r: Our legal entities; a Deals member without Finance reads the names
+- `esteem finance legal-entities get` r: One legal entity by id
+- `esteem finance legal-entities create` w: Add a legal entity [finance admin]
+- `esteem finance legal-entities update` w: Change a legal entity's fields [finance admin]
+- `esteem finance legal-entities close` w: Close an entity: out of new use, everything of it kept [finance admin]
+- `esteem finance legal-entities reopen` w: Reopen a closed legal entity [finance admin]
+- `esteem finance legal-entities purge` w: Remove an entity for good; refused while anything points at it [finance admin]
+- `esteem finance legal-entities set-default` w: Make this entity the organisation's default [finance admin]
+- `esteem finance currencies get` r: The base currency, the enabled ones and when rates were last read
+- `esteem finance currencies convert` r: Convert at a day's rate: --pair <from>:<date> into --to
+- `esteem finance currencies coverage` r: How far back each currency's rates go: earliest, latest, count
+- `esteem finance currencies refresh` w: Read the last seven days' rates again [finance admin]
+- `esteem finance currencies backfill` w: Fill in the rates of a range of dates [finance admin]
+- `esteem finance currencies enable` w: Enable a currency [finance admin]
+- `esteem finance currencies disable` w: Disable a currency [finance admin]
+- `esteem finance currencies set-base` w: Set the base currency [finance admin]
+- `esteem finance currencies set-rate` w: Set a rate by hand for one day [finance admin]

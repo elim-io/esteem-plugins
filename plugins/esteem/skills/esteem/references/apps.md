@@ -2,86 +2,9 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then run it once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem apps list` r: Every service on this server and whether you work through it. The same as bare `esteem apps`
-- `esteem apps show` r: One service: its connection, scopes and limits
-- `esteem apps connect` r: The link that connects a service; open it in a browser
-- `esteem apps disconnect` w: Take a connection away: out of use at once, revoked at the provider
-- `esteem apps read` r: Reads from a service, in parallel on the server; the same REQUEST as `call`. A write is refused: it ...
-- `esteem apps call` w: Requests to a service, in parallel on the server. REQUEST: `conversations.history channel=C1 limit=5...
-- `esteem apps resolve` r: Which service a link belongs to, and the link to connect it when it is not connected
-- `esteem apps calls` r: The journal of requests to the services, newest first: yours; the organization's with --everyone (Ow...
-- `esteem apps members` w: Who uses the organisation's connection of a service (Owner or Admin): the whole list, replaced; a de...
-- `esteem apps catalog` r: The desktop apps and their releases per system; the internal ones only where you run Station
-- `esteem apps slack whoami` r: Who the connection belongs to, which workspace, the time zone used for output
-- `esteem apps slack read` r: Channel history, or a whole thread when given a message URL or CHANNEL/TS
-- `esteem apps slack info` r: A channel's topic, purpose, creator, members, canvases, pinned messages and bookmarks
-- `esteem apps slack search` r: Search messages, Slack syntax: in:#chan from:@user after:2026-10-01 has:link "exact phrase"
-- `esteem apps slack channels` r: Conversations you are in (substring filter); --all lists every public and private channel
-- `esteem apps slack members` r: Who is in a channel
-- `esteem apps slack users` r: People: id, @handle, name, title, email (substring filter)
-- `esteem apps slack file` r: Download a file (F… id or file URL) and print its local path; a canvas is saved as text
-- `esteem apps slack send` w: Post as you. TARGET: #chan, @user (DM), message URL or CHANNEL/TS (= reply in its thread). TEXT: wor...
-- `esteem apps slack upload` w machine: Upload files as you, in one message. TARGET as `send`: #chan, @user, @me (your own DM), a message UR...
-- `esteem apps slack edit` w: Replace the text of your message (URL or CHANNEL/TS)
-- `esteem apps slack react` w: Add a reaction (URL or CHANNEL/TS, emoji name like eyes or white_check_mark)
-- `esteem apps slack api` w: Any Web API method with key=value params, prints JSON: api pins.list channel=C123
-- `esteem apps notion get` r: A page as Markdown (row properties on top); a database as schema, views and rows
-- `esteem apps notion find` r: Title search across the workspace: kind, id, title, last edited
-- `esteem apps notion pull` r machine: Page as editable Notion Markdown with a header; saves a backup. Then push the edited text
-- `esteem apps notion push` w machine: Edited text (file or -) back to the page as minimal edits; local ![](path) images get uploaded
-- `esteem apps notion shot` r machine: Screenshot the page in your own browser through `er` (the ELIM box's toolkit); prints the image path...
-- `esteem apps notion query` r: Rows as TSV (or --csv/--json). Conditions: Prop=v Prop!=v Prop~text Prop>n Prop<n Prop? Prop!? (a|b ...
-- `esteem apps notion board` r machine: Every row with its content, comments and images, into one file to Read (review boards)
-- `esteem apps notion schema` r: Columns: name, type, options
-- `esteem apps notion set` w: Set properties: Status=Done "Tags=a,b" Due=2026-10-20 Owner= (empty clears)
-- `esteem apps notion new` w: New page under a page, or new row in a database
-- `esteem apps notion prop` w: Add or change a column (`select=A,B:green`, `number=dollar`, `relation=<db>`, `text`, `date`...), re...
-- `esteem apps notion newdb` w: New database on a page: columns as Name:type (`Status:select=Todo,Done`)
-- `esteem apps notion views` r: Views of a database: id, type, name
-- `esteem apps notion view` w: Create a view (or change one with `--update <view id>`)
-- `esteem apps notion comments` r: Page comments: time, author, text, discussion id
-- `esteem apps notion comment` w: Comment on a page (text, @file or -); `--reply <discussion id>` answers in a thread
-- `esteem apps notion append` w: Add Markdown at the end of a page (text, @file or -)
-- `esteem apps notion attach` w machine: Upload files into a page: at the end, or after the block containing --after text
-- `esteem apps notion files` r machine: Download every file and image of a page; prints the paths
-- `esteem apps notion mv` w: Move a page under another page or into a database
-- `esteem apps notion trash` w: Move a page to Notion's trash
-- `esteem apps notion me` r: Who the connection is
-- `esteem apps notion api` w: Any API call: api GET pages/<id> · api PATCH blocks/<id> '{json}' · @file or - for the body
-- `esteem apps google find` r: Find Sheets/Docs/Vids in Drive by name → id, kind, name, url
-- `esteem apps google sheets tabs` r: List tabs → gid, title, rows x cols
-- `esteem apps google sheets read` r: Read a range (e.g. "Sheet1!A1:D") as TSV
-- `esteem apps google sheets write` w: Overwrite a range. VALUES = TSV, JSON 2D array, @file or `-` (stdin)
-- `esteem apps google sheets append` w: Append rows after a table. VALUES like `write`
-- `esteem apps google sheets clear` w: Clear values in a range
-- `esteem apps google sheets formula` w: Set one cell to a formula/value, e.g. cell="Sheet1!B2" formula="=SUM(A1:A9)"
-- `esteem apps google sheets create` w: Create a new spreadsheet
-- `esteem apps google sheets add-tab` w: Add a tab/sheet
-- `esteem apps google sheets batch` w: Raw spreadsheets.batchUpdate (REQUESTS = JSON array/body, @file or `-`)
-- `esteem apps google sheets model` r: The file as a model: no WHAT = the map, a tab = its lines over names, Tab!Line = one line
-- `esteem apps google sheets set` w: One line's formula over its run of columns in one write, then the file checked; `{Line}` names a lin...
-- `esteem apps google docs read` r: Read document text (or full JSON with --json)
-- `esteem apps google docs append` w: Append text to the end. TEXT = literal, @file or `-`
-- `esteem apps google docs replace` w: Replace all occurrences of FIND with REPLACEMENT
-- `esteem apps google docs import` w disk: Import a Markdown file as a new Google Doc (Drive converts it). PATH or `-`
-- `esteem apps google docs update` w disk: Rewrite an existing doc entirely from a Markdown file (same id/URL). PATH or `-`
-- `esteem apps google docs clear` w: Empty the document body (delete all content)
-- `esteem apps google docs create` w: Create a new document
-- `esteem apps google docs batch` w: Raw documents.batchUpdate (REQUESTS = JSON array/body, @file or `-`)
-- `esteem apps google drive find` r: Find files by name (same as top-level `find`): --type sheet | doc | vid
-- `esteem apps google drive share` w: Grant access. Scope flags: --user (private), --domain (org), --anyone (all)
-- `esteem apps google drive ls` r: List a folder (id or folder URL) → id, kind, name, url; folders first
-- `esteem apps google drive perms` r: List who has access → permId, type, role, who
-- `esteem apps google drive comments` r: Comments of a Doc/Sheet with their replies: author, a Sheet's cell and line, quoted text, content; o...
-- `esteem apps google drive rm` w: Delete a file: default trashes it; --hard deletes permanently
-- `esteem apps google calendar list` r: Calendars on your list → id, summary, accessRole, primary, timeZone
-- `esteem apps google calendar events` r: Events, recurring ones expanded, by start → id, start, end, summary, status, transparency; --json: w...
-- `esteem apps google calendar add` w: Add one event; nobody invited or mailed unless --attendee → id, htmlLink
-- `esteem apps google calendar import` w: Add many events at once. EVENTS = JSON array of Calendar event resources, @file or `-` → id, start, ...
-- `esteem apps google calendar rm` w: Delete an event, nobody mailed
-- `esteem apps elapse status` r: Whether Elapse is connected: the Mac, its time zone, when it last sent
-- `esteem apps elapse today` r: Today on the connected Mac: Active, Not in a project, each project, each app
-- `esteem apps elapse report` r: A day, a week (Monday first) or a month: Active, Not in a project, each project, each app, each day
-- `esteem apps elapse uncategorized` r: Not in a project: its apps and their window titles (what a rule in Elapse would catch)
-- `esteem apps elapse export` r: Every window of a range: start, end, app, title, project
-- `esteem apps elapse disconnect` w: Stop Elapse sending and erase its copy in Esteem; the Mac keeps every day
+- `esteem dock list` r: The services of this server and whether you work through each; `list <service>` is one service's con...
+- `esteem dock connect` r: The link that connects a service; open it in a browser
+- `esteem dock disconnect` w: Take a connection away: out of use at once, revoked at the provider
+- `esteem dock members` w: Who uses the organisation's connection of a service (Owner or Admin): the whole list, replaced; a de...
+- `esteem dock journal` r: The journal of requests to the services, newest first: yours; the organization's with --everyone (Ow...
+- `esteem dock find` r: The methods that do what you say, a handful, one line each with the ready command: across your conne...

@@ -2,66 +2,71 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem hub posts list` r: Pinned posts first, then newest first by key; the channels with their counts on stderr
-- `esteem hub posts edit` w: Edit your post: only what you pass changes
-- `esteem hub posts delete` w: Delete a post: it leaves the feed, `restore` brings it back within 30 days
-- `esteem hub posts restore` w: Bring a deleted post back
-- `esteem hub post` w: Write a post in a channel: Markdown from --body or --file, images from --image (eac...
-- `esteem hub comments list` r: A post's comments, oldest first
-- `esteem hub comments delete` w: Delete a comment - yours, or any as an Owner or an Admin
-- `esteem hub comment` w: Comment on a post
-- `esteem hub react` w: Your reaction on a post, on or --off
-- `esteem hub pin` w: Pin a post on top of the feed, or --off - an Owner or an Admin
-- `esteem hub kb list` r: Articles newest edit first: the published ones and the drafts you may read
-- `esteem hub kb get` r: An article's Markdown on stdout (`> a.md`), what it is on stderr; --json for all of it
-- `esteem hub kb create` w: A new draft of yours in a collection
-- `esteem hub kb edit` w: Change an article - yours, or any as an editor: only what you pass changes; its text is sent with th...
-- `esteem hub kb move` w: Move an article to another collection
-- `esteem hub kb publish` w: Publish a draft: every member with the Hub reads it
-- `esteem hub kb unpublish` w: Back to a draft
-- `esteem hub kb duplicate` w: A draft copy of yours in the same collection, cover included
-- `esteem hub kb delete` w: Delete an article: `restore` brings it back within 30 days
-- `esteem hub kb restore` w: Bring a deleted article back
-- `esteem hub kb history` r: Who did what to an article, newest first
-- `esteem hub kb bulk` w: One action over many articles, all or none; prints the command that undoes it
-- `esteem hub kb collections list` r: Every collection with its published and draft counts
-- `esteem hub kb collections create` w: A new collection
-- `esteem hub kb collections rename` w: Rename it or change its icon
-- `esteem hub kb collections delete` w: Delete an empty collection; its articles in the trash go with it
-- `esteem hub org chart` r: The chart: every active member with their team, who they report to (and why), their title, the peopl...
-- `esteem hub org teams list` r: Teams in creation order with their lead and size
-- `esteem hub org teams create` w: A new team; the lead joins it
-- `esteem hub org teams update` w: Rename a team or change its lead; a new lead joins it
-- `esteem hub org teams delete` w: Delete a team: its people stay, teamless
-- `esteem hub org place` w: Place a member: their team, who they report to, their title - only what you pass changes (an Owner o...
-- `esteem hub org suggest` r: The first structure drafted from where each person's confirmed hours went; writes nothing (an Owner ...
-- `esteem hub org terms list` r: A member's terms, newest first
-- `esteem hub org terms add` w: A new term for a member
-- `esteem hub org terms set` w: Change a term - only what you pass changes
-- `esteem hub org terms delete` w: Delete a term for good
-- `esteem hub org settings get` r: The organization's name, address and date format
-- `esteem hub org settings set` w: Set the date format (an Owner or an Admin; requires --yes). Until it is set, the format follows the ...
-- `esteem hub members list` r: List members: who they are, what their role bypasses, and what they can reach
-- `esteem hub members get` r: Get one member by user id, with every per-resource grant
-- `esteem hub members whoami` r: Show the member this CLI is logged in as (needs no admin right)
-- `esteem hub members invite` w: Invite somebody to the org (requires --yes/--confirm)
-- `esteem hub members invites list` r: List invites
-- `esteem hub members invites resend` w: Reissue an invite — mints a NEW token and invalidates the old link
-- `esteem hub members invites revoke` w: Revoke an invite — the existing link stops working immediately
-- `esteem hub members role` w: Change somebody's role (requires --yes/--confirm)
-- `esteem hub members access` w: Set the access config — read-modify-write, only the flags you pass change (requires --yes/--confirm)
-- `esteem hub members accounts` w: Replace the member's bank-account grant (requires --yes/--confirm)
-- `esteem hub members entities` w: Replace the member's legal-entity grant (requires --yes/--confirm)
-- `esteem hub members companies` w: Replace the member's company grant (requires --yes/--confirm)
-- `esteem hub members remove` w: Remove a member from the org (requires --yes/--confirm)
-- `esteem hub members restore` w: Restore a previously removed member (requires --yes/--confirm)
-- `esteem hub members avatar set` w disk: Set a member's photo from a file (requires --yes/--confirm)
-- `esteem hub members avatar clear` w: Take a member's photo off - they are shown by their initials (requires --yes/--confirm)
-- `esteem hub profile get` r: Who you are in this organization, your time zone and your letters
-- `esteem hub profile set` w: Set your time zone (IANA: Europe/Moscow; `--timezone ''` goes back to the organization's) and whethe...
-- `esteem hub profile avatar set` w disk: Upload a picture as your photo: PNG, JPEG, WebP or GIF up to 5 MB; the server keeps the centre squar...
-- `esteem hub profile avatar clear` w: Take your photo off - you are shown by your initials, and the Google import does not put one back (r...
-- `esteem home` r: Home (`HomeService.GetHome`): the four figures of a period and the four short lists - money, my task...
-- `esteem history` r: The history of versions (`HistoryService.ListHistory`): who changed what of one entity, newest first
-- `esteem revisions list` r: The text's newest 50 revisions: when, why, who, the version, the text's first line
-- `esteem revisions restore` w: Put a revision's text back, merged with what was typed since `--base-version`
+- `esteem org feed list` r: Posts: pinned first, then newest; the channels with counts on stderr
+- `esteem org feed create` w: Write a post in a channel: Markdown from --body or --file, --image files
+- `esteem org feed update` w: Change your post: only what you pass
+- `esteem org feed delete` w: Move a post to the trash, for 30 days
+- `esteem org feed trash restore` w: Bring a post back from the trash
+- `esteem org feed pin` w: Pin a post on top of the feed, or --off. [owner, admin]
+- `esteem org feed react` w: Your reaction on a post, on or --off
+- `esteem org kb list` r: Articles, newest edit first: the published ones and the drafts you may read
+- `esteem org kb get` r: An article's Markdown on stdout, what it is on stderr; --json for all of it
+- `esteem org kb create` w: A new draft of yours in a collection
+- `esteem org kb update` w: Change an article, yours or any as an editor: only what you pass
+- `esteem org kb move` w: Move an article to another collection
+- `esteem org kb publish` w: Publish a draft: every member with the knowledge base reads it
+- `esteem org kb unpublish` w: Back to a draft
+- `esteem org kb duplicate` w: A draft copy of yours in the same collection, cover included
+- `esteem org kb delete` w: Move an article to the trash, for 30 days
+- `esteem org kb trash restore` w: Bring an article back from the trash
+- `esteem org kb bulk` w: One action over many articles, all or none; prints the command that undoes it
+- `esteem org kb collections list` r: Every collection with its published and draft counts
+- `esteem org kb collections create` w: A new collection
+- `esteem org kb collections rename` w: Rename it or change its icon
+- `esteem org kb collections delete` w: Delete an empty collection for good, with its articles in the trash
+- `esteem org structure chart` r: Every member with their team, manager, title and the people under them
+- `esteem org structure teams list` r: Teams in creation order with their lead and size
+- `esteem org structure teams create` w: A new team; the lead joins it
+- `esteem org structure teams update` w: Rename a team or change its lead; a new lead joins it
+- `esteem org structure teams delete` w: Delete a team for good: its people stay, teamless
+- `esteem org structure place` w: Place a member: team, who they report to, title. [owner, admin]
+- `esteem org structure suggest` r: A first structure drafted from confirmed hours; writes nothing. [owner, admin]
+- `esteem org members list` r: Members: who they are, what their role bypasses, what they can reach
+- `esteem org members get` r: One member by user id, with every grant
+- `esteem org members invites list` r: Pending invites
+- `esteem org members invites create` w: Invite somebody: a letter with the link, and its one-time token printed
+- `esteem org members invites resend` w: Send an invite again: a NEW token, the old link stops working
+- `esteem org members invites revoke` w: Revoke an invite: its link stops working at once
+- `esteem org members role` w: Change a member's role; Owner and Admin bypass every scope
+- `esteem org members access set` w: Set the sections a member may reach: only the flags you pass change
+- `esteem org members access accounts` w: Set the bank accounts a member may see: the flags are the whole grant
+- `esteem org members access legal-entities` w: Set the legal entities whose accounts a member sees: the whole grant
+- `esteem org members access companies` w: Set the companies a member may open: the flags are the whole grant
+- `esteem org members pay list` r: A member's pay terms, newest first
+- `esteem org members pay add` w: A new term for a member
+- `esteem org members pay set` w: Change a term: only what you pass
+- `esteem org members pay delete` w: Delete a term, for good
+- `esteem org members remove` w: Remove a member: they leave the organisation, nothing goes to a trash
+- `esteem org members restore` w: Bring a removed member back with their role and every grant
+- `esteem org members avatar set` w disk: Set a member's photo from a file. [owner, admin]
+- `esteem org members avatar clear` w: Take a member's photo off: they are shown by their initials. [owner, admin]
+- `esteem org settings get` r: The organisation's name, address and date format
+- `esteem org settings set` w: Set the date format. [owner, admin]
+- `esteem account profile get` r: Who you are here, your time zone and letters; --access what you may reach
+- `esteem account profile set` w: Set your time zone (--timezone) and the letters of unread notifications
+- `esteem account profile avatar set` w disk: Upload a picture as your photo: PNG, JPEG, WebP or GIF up to 5 MB
+- `esteem account profile avatar clear` w: Take your photo off: you are shown by your initials
+- `esteem account home` r: Your figures of a period: money, my tasks, estimates, my calls
+- `esteem comments list` r: A record's comments, oldest first: a document (ELG-884), an estimate (est_), a task (T-12, tsk_), a ...
+- `esteem comments get` r: One thread of a document or an estimate with every message
+- `esteem comments create` w: Comment on a document, an estimate, a task, a project (#handle, prj_) or a post
+- `esteem comments reply` w: Answer a thread of a document or an estimate; on a task: `create <task> --reply <cm...
+- `esteem comments update` w: Rewrite your own comment on a task or a project
+- `esteem comments delete` w: Delete a comment of a task, a project (cmt_) or a post (hcm_)
+- `esteem comments restore` w: Bring a deleted comment of a task or a project back within 30 days
+- `esteem comments resolve` w: Resolve a thread of a document or an estimate, or --reopen it
+- `esteem comments people` r: Who a comment on a document or an estimate may name with --mention
+- `esteem comments files add` w disk: Add a file to your own comment on a task or a project, at most 10 a comment
+- `esteem comments files get` r: A file of a document's or an estimate's message: its download link for 15 minutes
+- `esteem history text list` r: The text's newest 50 revisions: when, why, who, the version, the text's first line
+- `esteem history text restore` w: Put a revision's text back, merged with what was typed since `--base-version`

@@ -4,13 +4,14 @@ What may run and what it costs is the registry's, asked, never remembered:
 
 - `esteem station models [image|video|speech|sound|music|transcription|audio]`: what may run, its provider, whose key your run
   uses (yours, your team's, the organisation's, none) and its price.
-- `esteem station models --search "<words>" --limit <N>`: every word must match the key, an alias, the medium, the provider
-  or the note; best first, each with its price, deprecated last.
-- `esteem station models --model <key> --json`: one card whole - its price, `hints` (a run spends, a draft lane, a final
-  one) and what it can be asked for (sizes, qualities, `max_n`, formats).
+- `esteem station models <words> --limit <N>`: every word must match the key, an alias, the medium, the provider
+  or the note; each hit a line with its price and the command that runs it; deprecated last.
+- `esteem station models <model>`: what that model takes - its inputs with what each takes, the valid combinations,
+  the price, two examples; `--json` the card whole with its `schema`, `hints` and caps.
 - `esteem station usage --month <YYYY-MM> --by model|project|team|person|kind|key|day`: the month's spend through your
   sight (your own, your team's as a lead, everyone's as an admin).
-- A request's own price: `esteem station cost` (`references/station-images.md`, `references/station-video.md`).
+- A request's own price: its run with `--estimate` (`references/station-images.md`, `references/station-video.md`).
+- What ran: `esteem station jobs`.
 
 Which image model for which job is below: a person's review of every frame, which the registry does not hold.
 Video models: `references/station-video.md` [flags] model; speech, sound, music and transcription:
@@ -25,74 +26,74 @@ lang = "his verdicts below are an English translation of the Russian original (t
 
 [settings]  # do not go below these: quality was checked only at them
 rule = "a final does not go below `min` in [model.*]: quality was checked only at it; a draft is below it on purpose (to judge the idea, not the pixels)"
-default = "without `-s` and `-q` a run makes the draft: OpenAI `high` at about 2.61 Mpx (2160x1216), Seedream at most 2.6 Mpx, banana 2K; `--final` makes the final at about 1612p (16:9; an edit keeps the source's shape) and `xhigh` on OpenAI; set explicitly only what differs"
+default = "without `size=` and `quality=` a run makes the draft: OpenAI `high` at about 2.61 Mpx (2160x1216), Seedream at most 2.6 Mpx, banana 2K; `phase=final` makes the final at about 1612p (16:9; an edit keeps the source's shape) and `xhigh` on OpenAI; set explicitly only what differs"
 openai = "an OpenAI size is WxH with sides that are multiples of 16"
 seedream = "Seedream takes `1K/1.5K/2K` or WxH up to 4.62 Mpx, never more"
 gemini = "Gemini takes `1K/2K/4K` (banana `8K` too) or a WxH, which it reduces to the nearest ratio"
 kling = "kling-image takes `2K/4K/8K` or a WxH, which goes as Kling's nearest of eight ratios and the nearest tier"
-draft = "`-q low` and `medium` only for a draft nobody will see; an SVG or a GIF defaults to `low` (`medium` with `--final`): its picture is a reference to trace or a few small frames"
-ex_default = "`esteem station gen \"...\" -m sunburst --project <#handle> --yes`: the draft, 2160x1216, high; with `--final` 2864x1616, xhigh"
-ex_vertical = "`esteem station gen \"...\" -m sunburst -s 1616x2864 -q max -o assets/ --project <#handle> --yes`: a vertical final"
-ex_edit = "`esteem station edit image \"...\" --image photo.jpg -m seedream --final --project <#handle> --yes`: the source's shape, ~4.6 Mpx"
-ex_banana = "`esteem station gen \"...\" -m banana -s 4K --project <#handle> --yes`"
+draft = "`quality=low` and `medium` only for a draft nobody will see; an SVG or a GIF defaults to `low` (`medium` with `phase=final`): its picture is a reference to trace or a few small frames"
+ex_default = "`esteem station run sunburst \"...\" --project <#handle> --yes`: the draft, 2160x1216, high; with `phase=final` 2864x1616, xhigh"
+ex_vertical = "`esteem station run sunburst \"...\" size=1616x2864 quality=max -o assets/ --project <#handle> --yes`: a vertical final"
+ex_edit = "`esteem station run seedream \"...\" image=photo.jpg phase=final --project <#handle> --yes`: the source's shape, ~4.6 Mpx"
+ex_banana = "`esteem station run banana \"...\" size=4K --project <#handle> --yes`"
 
-[model.sunburst]  # -m sunburst
+[model.sunburst]  # `esteem station run sunburst`
 vendor = "OpenAI gpt-image-2.6 Sunburst (`gpt-image-2.6-sunburst`)"
 status = "main for generation from scratch"
 draft = "`high` 2160x1216 (the default, $0.06)"
 min = "2560x1440 (16:9), 1440x2560 (9:16)"
 recommended = "2864x1616 (the final's default, $0.166)"
-effort = "`-q` `xhigh` (the final's default), not below `high` (the draft's); `max` for a final"
-extras = "GPT-Image-2.6's: `--complexity`, marks (`--mark`, `--markup`; the model for them), `--format svg|gif` (`references/station-images.md` [marks], [formats])"
+effort = "`quality=xhigh` (the final's default), not below `high` (the draft's); `max` for a final"
+extras = "GPT-Image-2.6's: `complexity=`, marks (`mark=`, `markup=`; the model for them), `format=svg|gif` (`references/station-images.md` [marks], [formats])"
 
-[model.seedream]  # -m seedream
+[model.seedream]  # `esteem station run seedream`
 vendor = "ByteDance Seedream 5.5 (`dola-seedream-5-5-261028`)"
 status = "main for photo edits"
 draft = "at most 2.6 Mpx (2149x1209, the default, $0.020)"
 min = "2560x1440"
 recommended = "2867x1612, its maximum (4.62 Mpx, the final's default, $0.035)"
 references = "each reference picture of an edit costs $0.008 more, the first too"
-transparent = "`--transparent` (png) from text or from up to 10 references"
-effort = "no `-q` parameter, always `auto`"
+transparent = "`background=transparent` (png) from text or from up to 10 references"
+effort = "no `quality` input, always `auto`"
 
-[model.banana]  # -m banana
+[model.banana]  # `esteem station run banana`
 vendor = "Google Nano Banana 3 (`gemini-nano-banana-3`, 2026-12-08), the latest version; Nano Banana 2.1 before it, now `banana-2.1`; `banana-3` and `banana:latest` are this model too"
 status = "third: portrait, simple product, text; Abdugafur, 2026-12-09: 3 is better than 2.1, the model of the 2026-10-14 review"
 draft = "`2K` (the default, $0.050-0.058; 16:9 = 2720x1530), `1K` for a sketch"
 min = "`2K` (the final's default)"
 recommended = "`4K` ($0.113; 16:9 = 5440x3060) for print or full-size viewing; `8K` ($0.34; 16:9 = 10880x6120, a 27 MB JPEG) only when asked"
-transparent = "`--transparent` gives an RGBA png; `-f png` an opaque png; jpeg otherwise"
-effort = "no `-q` parameter, always `auto`"
+transparent = "`background=transparent` gives an RGBA png; `format=png` an opaque png; jpeg otherwise"
+effort = "no `quality` input, always `auto`"
 
-[model."banana-2.1"]  # -m banana-2.1 (or banana:2.1)
+[model."banana-2.1"]  # `esteem station run banana-2.1` (or banana:2.1)
 vendor = "Google Nano Banana 2.1 (`gemini-nano-banana-2.1`), banana's previous version, kept by name"
 status = "only when asked for 2.1 or its look; the 2026-10-14 review's banana verdicts are this model's"
 draft = "`2K` (the default), `1K` for a sketch; banana's price"
-recommended = "`4K` at most; no 8K, no `--transparent`, JPEG only"
-effort = "no `-q` parameter, always `auto`"
+recommended = "`4K` at most; no 8K, no `background=transparent`, JPEG only"
+effort = "no `quality` input, always `auto`"
 
-[model.banana-pro]  # -m banana-pro
+[model.banana-pro]  # `esteem station run banana-pro`
 vendor = "Google Nano Banana Pro (`gemini-3-pro-image`)"
 status = "not recommended"
 min = "`2K`"
 recommended = "`4K`"
-effort = "no `-q` parameter, always `auto`"
+effort = "no `quality` input, always `auto`"
 
-[model.kling-image]  # -m kling-image
+[model.kling-image]  # `esteem station run kling-image`
 vendor = "Kling Image 4.0 (KlingAI, `/image-generation/kling-4.0`; our id `kling-image-4.0`)"
 status = "not in the 2026-10-14 review: no verdict on its quality; only by name, or for 8K, which no other model makes"
 draft = "`2K` (the default, $0.063; 16:9 = 2720x1536)"
 min = "unknown: not reviewed"
 recommended = "`4K` (the final's default, $0.094; 16:9 = 5440x3072); `8K` ($0.157) only when asked"
 references = "up to 10 (.png or .jpg, 300 px a side or more, 2:5 to 5:2), each $0.003 once a call; Kling has no image Flash model"
-effort = "no `-q` parameter, always `auto`; PNG only; runs only on a Kling key (`esteem station models image` says whose key a run would use, or none)"
+effort = "no `quality` input, always `auto`; PNG only; runs only on a Kling key (`esteem station models image` says whose key a run would use, or none)"
 
-[model.flare]  # -m flare
+[model.flare]  # `esteem station run flare`
 vendor = "OpenAI gpt-image-2.6 Flare (`gpt-image-2.6-flare`)"
 status = "not recommended, never for people"
 min = "2560x1440"
 recommended = "2864x1616"
-effort = "`-q` not below `high`"
+effort = "`quality=` not below `high`"
 extras = "the same as sunburst's; on marks it changed unmarked things in every test: sunburst for them"
 
 [overall]
@@ -160,7 +161,7 @@ banana = "cheap typography and ugly marks"
 
 [vector]  # flat vector illustration (illustration)
 all = "all weak; almost all covered the picture in \"paper-like\" noise, and it stopped being vector"
-svg = "this review is of raster pictures; since 2.6 sunburst also writes a real SVG (`--format svg`, `references/station-images.md` [formats]), not reviewed by Abdugafur yet"
+svg = "this review is of raster pictures; since 2.6 sunburst also writes a real SVG (`format=svg`, `references/station-images.md` [formats]), not reviewed by Abdugafur yet"
 prompt = "the comparison prompt asked for the noise (\"subtle paper grain texture\"), so for clean vector write \"flat vector, solid fills, no grain, no noise, no texture, no gradients\""
 sunburst = "the best from afar: composition and finish"
 flare = "the same composition, a weaker finish"
@@ -188,7 +189,7 @@ flare = "disgusting; never use flare"
 
 [style_reference]  # "in the style of this reference": 3 references x 5 models, one sheet (research/model-comparison/style-reference/, 2026-10-28)
 source = "measured by an agent in [gen 5/5], not yet reviewed by Abdugafur: his review outranks it when it comes"
-how = "`esteem station gen image \"...\" --ref style.jpg -n 4 -m <model> --project <#handle> --yes`: the reference goes to the vendor as an edit, the variants come back as files and as one contact sheet, `<lease>-sheet.png`, the reference first (`--no-sheet` to skip it)"
+how = "`esteem station run <model> \"...\" ref=style.jpg count=4 --project <#handle> --yes`: the reference goes to the vendor as an edit, the variants come back as files and as one contact sheet, `<lease>-sheet.png`, the reference first (`sheet=false` to skip it)"
 prompt = "say what to take and what not: \"Use the attached image only as a style reference: copy its technique, palette, line, texture and light, not its subject or composition. Draw a new picture in exactly that style: <subject>.\" Name the subject fully; the model fills every gap from the reference"
 r1 = "sunburst: the most faithful to a graphic style (flat vector: the exact palette, its geometry, a new composition; watercolour with its pen and splatters); on a 3D material it keeps the material but brightens the palette and moves the setting"
 r2 = "seedream: right in every style and the cheapest that is ($0.09 against $0.21), a little softer than the reference (rounder vector shapes, fewer pen lines); the first choice when variants are many"
@@ -205,6 +206,6 @@ note = "Abdugafur did not review this task separately; from the portrait and the
 What each takes: `esteem <command> --schema`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
-- `esteem station models`: `--search`, `--limit`, `--model`, `--json`
+- `esteem station models`: `--limit`, `--json`
 - `esteem station usage`: `--month`, `--by`, `--json`
 <!-- /flags -->

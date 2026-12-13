@@ -2,155 +2,145 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem pm tasks statuses list` r: Every status, in order
-- `esteem pm tasks statuses create` w: Add a status at the end; --default makes it its category's default
-- `esteem pm tasks statuses rename` w: Rename a status
-- `esteem pm tasks statuses default` w: Make a status the default of its category
-- `esteem pm tasks statuses color` w: Give a status its own colour, one of the twelve project colours, or --clear it back to its category'...
-- `esteem pm tasks statuses reorder` w: REPLACE the order: every status id, in the new order
-- `esteem pm tasks statuses delete` w: Delete a status; its tasks move to the category's default
-- `esteem pm tasks list` r: Tasks by a filter, grouped (--group, --sub), a page per group; --trashed = the trash
-- `esteem pm tasks mine` r: My tasks by due: overdue, today, tomorrow, this week, this month, later, no date
-- `esteem pm tasks search` r: Find tasks (words, a number), projects or comments; #handle, +name, !1 filter
-- `esteem pm tasks get` r: One task: its fields, assignees, subtasks, subscribers
-- `esteem pm tasks add` w: Create a task from a quick-add line: '#handle title завтра !2 +name' (requires --yes; --dry-run prin...
-- `esteem pm tasks update` w: PATCH a task: only the flags you pass change; --clear empties
-- `esteem pm tasks move` w: Move a task with its subtree: another project, a section, under a parent, an order
-- `esteem pm tasks duplicate` w: Copy a task right after it: fields, assignees, labels, dates, estimate and its subtasks; no time, co...
-- `esteem pm tasks trash` w: Put tasks in the trash with their subtrees, one batch
-- `esteem pm tasks restore` w: Bring a task back from the trash with its subtree
-- `esteem pm tasks tree` r: The subtree under a task, depth-first
-- `esteem pm tasks subtask create` w: A subtask under a task, in its project and its root's section
-- `esteem pm tasks history` r: The task's history, newest first: kind, via, actor, before, after
-- `esteem pm tasks activity` r: The task card's feed, newest first: comments, field changes and logged time in one list (--cursor pa...
-- `esteem pm tasks hide` w: Hide a task, until a day or without one
-- `esteem pm tasks unhide` w: Show a hidden task again
-- `esteem pm tasks link` w: Link two tasks: --blocks, --blocked-by or --relates; a loop of blocks is refused with its path (requ...
-- `esteem pm tasks unlink` w: Remove a link
-- `esteem pm tasks subscribe` w: Subscribe yourself or --person to a task
-- `esteem pm tasks unsubscribe` w: Unsubscribe yourself or --person
-- `esteem pm tasks recur set` w: Set or replace the rule of an open task
-- `esteem pm tasks recur stop` w: Remove the rule; copies already made stay
-- `esteem pm tasks bulk` w: One patch, the trash or copies for many tasks (--ids, or --filter and a group of it, at most 300), a...
-- `esteem pm tasks reschedule` w: One due date, or none, for every open task of a due group (--group overdue), past the first page; at...
-- `esteem pm tasks apply` w disk: Write back an edited `pm tasks list --group none` TSV, all or nothing (requires --yes; --dry-run sho...
-- `esteem pm tasks undo` w: Undo a batch of a bulk edit, an apply or a trash
-- `esteem pm tasks comments list` r: A task's comments, oldest first; a reply names the comment it answers (REPLY_TO)
-- `esteem pm tasks comments add` w: Comment on a task; `@Name Surname` or `@psn_...` subscribes and notifies a member
-- `esteem pm tasks comments edit` w: Rewrite your own comment
-- `esteem pm tasks comments rm` w: Delete a comment, yours or as an Owner/Admin; with replies it shows as "[удалено]", `restore` brings...
-- `esteem pm tasks comments restore` w: Bring a deleted comment back with its files, within 30 days of the delete
-- `esteem pm tasks comments attach` w disk: Add a file to your own comment, at most 10 a comment
-- `esteem pm tasks attach` w disk: Upload a file to a task: a presigned link, then the confirm
-- `esteem pm tasks attachments list` r: A task's files: its own and its comments'
-- `esteem pm tasks attachments rm` w: Delete a file: the row and the object; a comment's file - its author, an Owner or a...
-- `esteem pm tasks attachments url` r: A signed read link, valid 15 minutes
-- `esteem pm checkpoints` r: A month's checkpoints (tasks with the flag): date, number, title, state (open, reached, overdue, can...
-- `esteem pm plan project` r: A project's weeks: people (or roles) by week, `plan/fact`, "no date", the total; with --tasks the ta...
-- `esteem pm plan load` r: Everybody you may see the week of: `plan/available load%` per week, `!` = overloaded, days off, the ...
-- `esteem pm plan week` r: One person's week: the norm minus the days off, the plan of every project (the ones you do not see a...
-- `esteem pm plan budget` r: The budget by role: sold (the source estimate's hours, or typed), planned, spent, remaining, overrun...
-- `esteem pm projects list` r: List projects; --with-health or --group reads the dashboard
-- `esteem pm projects get` r: Get one project by `prj_` id or `#handle`; --overview prints its numbers
-- `esteem pm projects create` w: Create a project; with --prefix --stream its handle is `<prefix>-<stream>`
-- `esteem pm projects update` w: Update one project — PATCH, only the flags you pass change; "" clears; a new --handle or --prefix re...
-- `esteem pm projects apply` w disk: Apply an edited `projects list` TSV: update changed rows, create id-less ones
-- `esteem pm projects trash` w: Move a project to the trash (reversible) — refused while obligation lines point at it
-- `esteem pm projects restore` w: Restore a deleted project and what its trash took (member grants do NOT come back)
-- `esteem pm projects delete` w: Permanently delete a trashed project (NOT reversible — see `trash` instead)
-- `esteem pm projects members list` r: Who is on the project; the lead is marked
-- `esteem pm projects members add` w: Put a person on the roster — they can open the project from their next request. Lea...
-- `esteem pm projects members remove` w: Take a person off the roster. Their tasks and time stay theirs; the project goes ou...
-- `esteem pm projects members role` w: A person's role on the project: member (writes its tasks) or guest (reads, comments) (requires --yes...
-- `esteem pm projects lead set` w: Make a person the project's lead. They join the roster if they are not on it; the p...
-- `esteem pm projects lead clear` w: Leave the project without a lead; the former lead stays a member
-- `esteem pm projects share` w: Put somebody on the project by e-mail or `psn_` id: a member of the organization jo...
-- `esteem pm projects unshare` w: Take a person off the project = `members remove`
-- `esteem pm projects order` w: Your own sidebar order: the projects in the order you want them
-- `esteem pm projects sort` w: How your sidebar orders projects: activity (the newest last activity first), name, manual (requires ...
-- `esteem pm projects favorite` w: Put a project into your favourites - the block on top of your sidebar; it is shown again if hidden (...
-- `esteem pm projects unfavorite` w: Take a project out of your favourites
-- `esteem pm projects hide` w: Hide a project from your sidebar - still found by the search, still in "My active" while you have ta...
-- `esteem pm projects unhide` w: Show a hidden project in your sidebar again
-- `esteem pm projects sidebar` w: Your sidebar's settings - show (mine|all), status, group, sort: printed without a flag, set with any...
-- `esteem pm projects preview` r: The sidebar's hover card of a project: open, done, overdue, this month's hours, the last update's he...
-- `esteem pm projects archive` w: Archive a project — out of the sidebar, kept in reports, never purged. Not the tras...
-- `esteem pm projects unarchive` w: Bring an archived project back
-- `esteem pm projects history` r: The project's feed, newest first: its events, its tasks' and the project's own comments (--cursor pa...
-- `esteem pm projects comment` w: Comment on the project itself, its Activity tab
-- `esteem pm projects health` r: The project's health: the health of each week, this week's closed, overdue and due tasks, the remind...
-- `esteem pm projects groups list` r: Every group, in sidebar order
-- `esteem pm projects groups create` w: Add a group at the end
-- `esteem pm projects groups rename` w: PATCH a group's label, icon or colour; the key stays
-- `esteem pm projects groups reorder` w: REPLACE the order: every group id, in the new order
-- `esteem pm projects groups delete` w: Delete a group; one with projects needs --move-to
-- `esteem pm projects streams list` r: The dictionary, in order
-- `esteem pm projects streams set` w: REPLACE the dictionary: every key, in order. A key left out is removed — refused wh...
-- `esteem pm projects settings get` r: The defaults and the timezone
-- `esteem pm projects settings set` w: Change only the settings named
-- `esteem pm projects estimates list` r: The project's estimates: the source first
-- `esteem pm projects estimates link` w: Link an approved estimate; the first link is the source
-- `esteem pm projects estimates unlink` w: Unlink an estimate; the source goes last
-- `esteem pm projects budget set` w: Type the budget by role, replacing the typed one: --role RS-03=40h --role RP-02=120...
-- `esteem pm projects budget clear` w: Remove the typed budget
-- `esteem pm projects context` r: Enter a project in one read: status, lead, open tasks, knowledge, links with digests, gaps
-- `esteem pm projects files list` r: The project's files by path; --trash for those in the trash
-- `esteem pm projects files upload` w disk: Upload a file; the same path again is its next version
-- `esteem pm projects files upload-link` w: A signed PUT link of 15 minutes for one file, for what has no disk here; then `file...
-- `esteem pm projects files confirm` w: Confirm the bytes sent to an upload link; --base-version refuses a file that moved ...
-- `esteem pm projects files archive` r: A signed link of 15 minutes to all the live files as one tar, up to 1 GiB
-- `esteem pm projects files versions` r: A file's versions, newest first: the last ten
-- `esteem pm projects files url` r: A signed read link of 15 minutes
-- `esteem pm projects files trash` w: Move a file to the trash
-- `esteem pm projects files restore` w: Bring a file back from the trash
-- `esteem pm projects files move` w: Give a file another path, its versions kept; a live file there refuses it
-- `esteem pm projects pull` r machine: The project's files in a folder to work on, with a generated CLAUDE.md. Never overwrites a change: c...
-- `esteem pm projects push` w machine: Send the folder's changed files; nothing runs in the background. Newer on the serve...
-- `esteem pm projects links list` r: The project's links, oldest first
-- `esteem pm projects links add` w: Add a link; the same address again replaces its label
-- `esteem pm projects links remove` w: Remove a link
-- `esteem pm sections list` r: The project's sections in order, with the open tasks hidden until a date in each
-- `esteem pm sections create` w: Add a section at the end of the project
-- `esteem pm sections rename` w: PATCH a section's name or description
-- `esteem pm sections reorder` w: REPLACE the order: every section of the project, in the new order
-- `esteem pm sections delete` w: Delete a section; its tasks go to --move-to, or to "Без секции"
-- `esteem pm labels list` r: The organization's labels, plus the project's with --project
-- `esteem pm labels create` w: A label of the organization, or of a project with --project
-- `esteem pm labels rename` w: Rename a label and/or recolour it; the name is unique in its scope ignoring case
-- `esteem pm labels rm` w: Delete a label: it comes off every task, the tasks stay
-- `esteem pm prefixes list` r: Every prefix: key, company or internal (a company's only with one of your projects)
-- `esteem pm prefixes create` w: Add a prefix: a company's (--company) or an internal direction's (--internal)
-- `esteem pm prefixes rename` w: Rename a prefix and every handle under it; old key and handles keep answering. --dry-run prints was ...
-- `esteem pm prefixes archive` w: Archive a prefix: its projects stay, it takes no new one
-- `esteem pm prefixes delete` w: Delete a prefix no project holds - live, archived or in the trash; its former keys are free again (r...
-- `esteem pm people list` r: List people: id, name, kind (member | external | former), e-mail where you may see it, catalog role,...
-- `esteem pm people set` w: Set a person's catalog role and own working week (Owner, Admin; requires --yes)
-- `esteem pm absences list` r: Absences sharing a day with --from..--to, by start: id, person, days, kind
-- `esteem pm absences add` w: Add an absence (yours, or anybody's for an Owner or an Admin; requires --yes)
-- `esteem pm absences edit` w: Change an absence's days or kind
-- `esteem pm absences rm` w: Delete an absence for good
-- `esteem pm time list` r: Time entries of a window: yours, every entry of the projects you lead (every project with projects `...
-- `esteem pm time add` w: Log time on a project, a task optional (requires --yes; --dry-run shows the entry). An entry ending ...
-- `esteem pm time confirm` w: Confirm the past DRAFTs of a window: this week (--week) or --from --to
-- `esteem pm time edit` w: PATCH an entry: only the flags you pass change; --clear empties
-- `esteem pm time rm` w: Put an entry in the trash
-- `esteem pm time restore` w: Bring an entry back from the trash
-- `esteem pm time report` r: The Сводная: hours by person, company, discipline, project, task with a column per day, week or mont...
-- `esteem pm time export` r disk: A company's hours for an invoice: one row per entry (CLIENT_MONTH CSV) into OUT
-- `esteem pm updates list` r: A project's updates, newest first
-- `esteem pm updates get` r: One update with its whole text
-- `esteem pm updates post` w: Post an update: the project's health becomes its health (requires --yes; --dry-run shows it)
-- `esteem pm updates edit` w: Edit an update: only what you pass changes
-- `esteem pm updates export` r disk: The project's updates as one Markdown document into OUT, oldest first
-- `esteem pm updates rm` w: Delete an update - the author, the project's lead, an Owner, an Admin or a member with all projects;...
-- `esteem pm views list` r: Your personal views and every shared one, by name
-- `esteem pm views get` r: One view with its state (`--json`: the state in the proto JSON form `--state` reads)
-- `esteem pm views create` w: Save a view: a state file, the list flags written over it, or both
-- `esteem pm views update` w: Change a view: only what you pass; list flags edit its state
-- `esteem pm views delete` w: Delete a view
-- `esteem pm views apply` r: Open a view: its screen's list with the fields of its state
-- `esteem pm views default` w: Your own default view of a context; `--team` makes it everyone's, `--clear` goes ba...
-- `esteem pm notifications list` r: Your notifications, newest first: assignments and mentions
-- `esteem pm notifications read` w: Mark notifications read: ids, or --all
-- `esteem pm notifications unread` r: The number of unread notifications (the bell's badge)
-- `esteem pm health` r: The Health report of a week: your projects by company, why each asks for attention, who has not post...
+- `esteem work projects context` r: A project in one read: status, lead, open tasks, links, gaps - start here
+- `esteem work projects list` r: Projects; --with-health or --group reads the dashboard
+- `esteem work projects get` r: One project by `prj_` id or `#handle`; --overview prints its numbers
+- `esteem work projects create` w: A new project; --prefix and --stream make its handle
+- `esteem work projects update` w: Change a project: only the flags you pass; "" clears
+- `esteem work projects apply` w disk: Send back an edited `projects list` table: changed rows, new rows
+- `esteem work projects archive` w: Archive a project: out of the sidebar, kept in reports. Not the trash
+- `esteem work projects unarchive` w: Bring an archived project back
+- `esteem work projects delete` w: Move a project to the trash with its tasks and time, for 30 days
+- `esteem work projects trash list` r: The projects in the trash
+- `esteem work projects trash restore` w: Bring a project back with its tasks and time; access grants stay gone
+- `esteem work projects trash purge` w: Delete a trashed project for good: not reversible. [directory]
+- `esteem work projects health` r: One project's health by week; without a project, the week's report
+- `esteem work projects activity` r: The project's feed, newest first: events, its tasks' and its own comments
+- `esteem work tasks list` r: Tasks by a filter, grouped (--group, --sub), a page per group
+- `esteem work tasks mine` r: My tasks by due: overdue, today, tomorrow, this week, this month, later
+- `esteem work tasks search` r: Find tasks (words, a number), projects or comments; #handle, +name, !1
+- `esteem work tasks get` r: One task: its fields, assignees, subtasks, subscribers
+- `esteem work tasks create` w: A task from a quick-add line: '#handle title tomorrow !2 +name'
+- `esteem work tasks update` w: Change a task: only the flags you pass; --clear empties
+- `esteem work tasks move` w: Move a task with its subtasks: a project, a section, a parent, an order
+- `esteem work tasks duplicate` w: Copy a task right after it, with its subtasks
+- `esteem work tasks delete` w: Move tasks to the trash with their subtasks, one batch, for 30 days
+- `esteem work tasks trash list` r: The tasks in the trash, with the days each has left
+- `esteem work tasks trash restore` w: Bring a task back from the trash with its subtasks
+- `esteem work tasks subtasks list` r: The tree under a task, depth-first
+- `esteem work tasks subtasks create` w: A subtask under a task, in its project and its root's section
+- `esteem work tasks hide` w: Hide a task, until a day or without one
+- `esteem work tasks unhide` w: Show a hidden task again
+- `esteem work tasks link` w: Link two tasks: --blocks, --blocked-by or --relates
+- `esteem work tasks unlink` w: Remove a link between two tasks
+- `esteem work tasks subscribe` w: Subscribe yourself or --person to a task
+- `esteem work tasks unsubscribe` w: Unsubscribe yourself or --person
+- `esteem work tasks recur set` w: Set or replace the rule of an open task
+- `esteem work tasks recur stop` w: Remove the rule; copies already made stay
+- `esteem work tasks bulk` w: One change, the trash or copies for many tasks, all or nothing
+- `esteem work tasks apply` w disk: Send back an edited `tasks list --group none` table, all or nothing
+- `esteem work tasks undo` w: Undo a batch of a bulk edit, an apply or a delete
+- `esteem work tasks files list` r: A task's files: its own and its comments'
+- `esteem work tasks files add` w disk: Upload a file to a task
+- `esteem work tasks files delete` w: Delete a file for good; a comment's file: its author, an Owner or an Admin
+- `esteem work tasks files url` r: A signed read link to a file, valid 15 minutes
+- `esteem work tasks checkpoints` r: A month's checkpoints: date, state, the tasks that block each, the project
+- `esteem work tasks activity` r: The task card's feed, newest first: comments, field changes, logged time
+- `esteem work time list` r: Time entries of a window: yours, your projects', your people's
+- `esteem work time create` w: Log hours on a project or one of its tasks: 2h, 1:30, 90m
+- `esteem work time update` w: Change an entry: only the flags you pass; --clear empties
+- `esteem work time confirm` w: Confirm the past drafts of a window: --week, or --from --to
+- `esteem work time delete` w: Move an entry to the trash
+- `esteem work time trash restore` w: Bring an entry back from the trash
+- `esteem work time report` r: The summary: time by person, company, discipline, project; a column per period
+- `esteem work time export` r disk: A company's hours for an invoice: one row per entry, a CSV into OUT
+- `esteem work plan project` r: A project's weeks: people or roles by week, plan/fact; --tasks the tasks
+- `esteem work plan load` r: People's load by week: plan/available and load%, `!` = overloaded, days off
+- `esteem work plan week` r: One person's week: the norm minus days off, the plan by project, the tasks
+- `esteem work updates list` r: A project's updates, newest first
+- `esteem work updates get` r: One update with its whole text
+- `esteem work updates create` w: Post an update: the project's health becomes its health
+- `esteem work updates update` w: Change an update: only what you pass
+- `esteem work updates delete` w: Delete an update, for good; every read skips it from then on
+- `esteem work updates export` r disk: The project's updates as one Markdown document into OUT, oldest first
+- `esteem work members list` r: Who is on the project; the lead is marked
+- `esteem work members add` w: Put a person on the project by e-mail or `psn_` id; --guest, --lead
+- `esteem work members remove` w: Take a person off the project; their tasks and time stay theirs
+- `esteem work members role` w: A person's role on the project: member (writes) or guest (reads, comments)
+- `esteem work members lead set` w: Make a person the lead; they join the project, the former lead stays on it
+- `esteem work members lead clear` w: Leave the project without a lead; the former lead stays on it
+- `esteem work files list` r: The project's files by path
+- `esteem work files add` w disk: Upload a file; the same path again is its next version
+- `esteem work files versions` r: A file's versions, newest first: the last ten
+- `esteem work files delete` w: Move a file to the trash, for 30 days
+- `esteem work files trash list` r: The files in the trash, newest gone first
+- `esteem work files trash restore` w: Bring a file back from the trash
+- `esteem work files pull` r machine: The files into a folder to work on; never overwrites a change of yours
+- `esteem work files push` w machine: Send the folder's changed files; newer on the server = both kept
+- `esteem work files url` r: A signed read link to a file, valid 15 minutes
+- `esteem work files move` w: Give a file another path, its versions kept; a live file there refuses it
+- `esteem work files upload-link` w: Without a disk: a signed upload link for one file; then `files confirm`
+- `esteem work files confirm` w: Without a disk: confirm the bytes sent to an upload link
+- `esteem work files archive` r: Without a disk: a signed link to all the live files as one tar, up to 1 GiB
+- `esteem work links list` r: The project's links, oldest first
+- `esteem work links add` w: Add a link; the same address again replaces its label
+- `esteem work links delete` w: Delete a link, for good
+- `esteem work budget show` r: Hours by role: sold, planned, spent, left, overrun
+- `esteem work budget set` w: Type the hours by role by hand, or --clear them: --role RS-03=40h
+- `esteem work budget estimates list` r: The project's estimates: the source first
+- `esteem work budget estimates link` w: Link an approved estimate; the first link is the source
+- `esteem work budget estimates unlink` w: Unlink an estimate; the source goes last
+- `esteem work sections list` r: The project's sections in order, with the open tasks hidden in each
+- `esteem work sections create` w: Add a section at the end of the project
+- `esteem work sections rename` w: Change a section's name or description
+- `esteem work sections reorder` w: Set the order: every section of the project, first to last
+- `esteem work sections delete` w: Delete a section for good; its tasks go to --move-to or to no section
+- `esteem work people list` r: People: id, name, kind (member, external, former), role, working week
+- `esteem work people set` w: Set a person's catalog role and own working week. [owner, admin]
+- `esteem work people absences list` r: Absences sharing a day with --from..--to: id, person, days, kind
+- `esteem work people absences create` w: Add an absence: yours, or anybody's for an Owner or an Admin
+- `esteem work people absences update` w: Change an absence's days or kind
+- `esteem work people absences delete` w: Delete an absence, for good
+- `esteem work views list` r: Your personal views and every shared one, by name
+- `esteem work views get` r: One view with its state; --json is the form --state reads
+- `esteem work views create` w: Save a view: a state file, the list flags written over it, or both
+- `esteem work views update` w: Change a view: only what you pass; list flags edit its state
+- `esteem work views delete` w: Delete a view, for good
+- `esteem work views show` r: Open a view: its screen's list with the fields of its state
+- `esteem work views default` w: Your own default view of a context; --team makes it everyone's
+- `esteem work sidebar show` r: What your sidebar shows, how it groups and sorts
+- `esteem work sidebar set` w: Change what it shows (--show, --status), its grouping and sorting
+- `esteem work sidebar order` w: Your own order: the projects first to last (shown with --sort manual)
+- `esteem work sidebar favorite` w: Put a project into your favourites, the block on top
+- `esteem work sidebar unfavorite` w: Take a project out of your favourites
+- `esteem work sidebar hide` w: Hide a project from your sidebar; search still finds it
+- `esteem work sidebar unhide` w: Show a hidden project in your sidebar again
+- `esteem work sidebar groups list` r: Every group, in sidebar order
+- `esteem work sidebar groups create` w: Add a group at the end
+- `esteem work sidebar groups rename` w: Change a group's label, icon or colour; the key stays
+- `esteem work sidebar groups reorder` w: Set the order: every group id, first to last
+- `esteem work sidebar groups delete` w: Delete a group for good; one with projects needs --move-to
+- `esteem work sidebar preview` r: A project's hover card: open, done, overdue, hours, health, last activity
+- `esteem work settings statuses list` r: Every status, in order
+- `esteem work settings statuses create` w: Add a status at the end; --default makes it its category's default
+- `esteem work settings statuses rename` w: Rename a status
+- `esteem work settings statuses default` w: Make a status the default of its category
+- `esteem work settings statuses color` w: Give a status a colour of its own, or --clear it back to its category's
+- `esteem work settings statuses reorder` w: Set the order: every status id, first to last
+- `esteem work settings statuses delete` w: Delete a status for good; its tasks move to the category's default
+- `esteem work settings labels list` r: The organisation's labels, plus the project's with --project
+- `esteem work settings labels create` w: A label of the organisation, or of a project with --project
+- `esteem work settings labels rename` w: Rename a label or recolour it; the name is unique in its scope
+- `esteem work settings labels delete` w: Delete a label for good: it comes off every task, the tasks stay
+- `esteem work settings prefixes list` r: Every prefix: key, company or internal
+- `esteem work settings prefixes create` w: Add a prefix: a company's (--company) or an internal one (--internal)
+- `esteem work settings prefixes rename` w: Rename a prefix and every handle under it; the old ones keep answering
+- `esteem work settings prefixes archive` w: Archive a prefix: its projects stay, it takes no new one
+- `esteem work settings prefixes delete` w: Delete a prefix no project holds, for good; its keys are free again
+- `esteem work settings streams list` r: The streams, in order
+- `esteem work settings streams set` w: Set the whole list: every key, in order; --rename old=new keeps one
+- `esteem work settings defaults get` r: The defaults and the timezone
+- `esteem work settings defaults set` w: Change only the settings named
+- `esteem account inbox list` r: Your notifications, newest first: assignments and mentions
+- `esteem account inbox read` w: Mark notifications read: ids, or --all
+- `esteem account inbox unread` r: The number of unread notifications

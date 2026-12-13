@@ -2,47 +2,19 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem deals leads list` r: List leads with optional filters
-- `esteem deals leads get` r: Get one lead plus its linked estimates
-- `esteem deals leads create` w: Create a new lead
-- `esteem deals leads update` w: Update fields on one lead — including moving its pipeline stage
-- `esteem deals leads apply` w disk: Apply an edited `leads list` TSV: update changed rows, create id-less ones
-- `esteem deals leads archive` w: Archive a lead (reversible)
-- `esteem deals leads restore` w: Restore a previously archived lead
-- `esteem deals leads delete` w: Move a lead to the trash (reversible for 30 days — see `trash`); stages and `archive` are the lifecy...
+- `esteem deals leads list` r: The leads, with filters by stage, source, owner and words
+- `esteem deals leads get` r: One lead with its linked estimates
+- `esteem deals leads create` w: Add a lead
+- `esteem deals leads update` w: Change a lead's fields; --stage moves it along the pipeline
+- `esteem deals leads apply` w disk: Send an edited `leads list` back: changed rows updated, id-less ones created
+- `esteem deals leads archive` w: Archive a lead: out of the pipeline, kept with its history
+- `esteem deals leads unarchive` w: Bring an archived lead back
+- `esteem deals leads delete` w: Move a lead to the trash (30 days to restore it)
 - `esteem deals leads trash list` r: The leads in the trash
 - `esteem deals leads trash restore` w: Take a lead out of the trash, with its tasks, people and activity
-- `esteem deals leads trash purge` w: Permanently delete a trashed lead with its tasks and activity (NOT reversible); refused while an est...
-- `esteem deals leads merge` w: Merge a duplicate lead into a primary (the duplicate is archived)
-- `esteem deals leads report` r: The funnel: conversion between stages, deals in work, and aging
-- `esteem deals leads people` r: The members a lead may name as responsible: id, name, title (a Deals reader's roster)
-- `esteem deals leads stages list` r: List the org's lead stages in pipeline order
-- `esteem deals leads stages create` w: Add a stage
-- `esteem deals leads stages update` w: Rename a stage and/or change its color
-- `esteem deals leads stages delete` w: Delete a stage, moving its leads (archived too) to --move-to first
-- `esteem deals leads stages reorder` w: Set the pipeline order of every stage in one call
-- `esteem deals leads sources list` r: List the org's values in configured order
-- `esteem deals leads sources create` w: Add a value
-- `esteem deals leads sources update` w: Rename a value
-- `esteem deals leads sources delete` w: Delete a value: its leads move to --move-to, or lose the value without it
-- `esteem deals leads sources reorder` w: Set the order of every value in one call
-- `esteem deals leads reasons list` r: List the org's values in configured order
-- `esteem deals leads reasons create` w: Add a value
-- `esteem deals leads reasons update` w: Rename a value
-- `esteem deals leads reasons delete` w: Delete a value: its leads move to --move-to, or lose the value without it
-- `esteem deals leads reasons reorder` w: Set the order of every value in one call
-- `esteem deals leads options list` r: List the org's values in configured order
-- `esteem deals leads options create` w: Add a value
-- `esteem deals leads options update` w: Rename a value
-- `esteem deals leads options delete` w: Delete a value: its leads move to --move-to, or lose the value without it
-- `esteem deals leads options reorder` w: Set the order of every value in one call
-- `esteem deals leads fields list` r: The custom fields in order, then which built-in fields the card hides
-- `esteem deals leads fields add` w: Add a custom field of a type (text | number | date)
-- `esteem deals leads fields rename` w: Rename a custom field
-- `esteem deals leads fields remove` w: Remove a custom field and every lead's value of it
-- `esteem deals leads fields reorder` w: Put the given custom fields first, in this order; the rest follow as they were
-- `esteem deals leads fields show` w: Show built-in card fields again (stage, responsible, source, expectedClose, company, tags, lossReaso...
-- `esteem deals leads fields hide` w: Hide built-in card fields from the lead card
+- `esteem deals leads trash purge` w: Remove a deleted lead for good, with its tasks and activity
+- `esteem deals leads merge` w: Fold a duplicate lead into another; the duplicate is archived
+- `esteem deals leads report` r: The funnel: conversion between stages, deals in work, time on a stage
 - `esteem deals leads tasks list` r: List one lead's reminders (open first, then completed)
 - `esteem deals leads tasks create` w: Add a reminder to a lead
 - `esteem deals leads tasks get` r: One reminder with the lead it sits on, whoever it is assigned to
@@ -53,53 +25,43 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals leads contacts attach` w: Put an existing contact on a lead
 - `esteem deals leads contacts detach` w: Take a contact off a lead (the person survives — they may be on other deals)
 - `esteem deals leads contacts set-primary` w: Make one of a lead's contacts its primary — the one the deal's quick fields show
-- `esteem deals leads events list` r: List a lead's activity feed
-- `esteem deals leads events add` w: Add a manual note to a lead's feed
-- `esteem deals leads events edit` w: Rewrite the text of one of YOUR notes
-- `esteem deals leads events rm` w: Delete a note: your own, or any as an Owner/Admin
-- `esteem deals leads meetings add` w disk: Record a meeting summary in a lead's feed, with optional files attached
-- `esteem deals leads attachments list` r: List the files attached to a lead
-- `esteem deals leads attachments download` r: Download one attachment to disk
-- `esteem deals leads attachments delete` w: Delete an attachment — the row AND the stored file
-- `esteem deals contacts list` r: List the org's people with optional search
-- `esteem deals contacts get` r: Get one contact plus every lead they are on
-- `esteem deals contacts create` w: Create a person (does NOT put them on a deal — see `leads contacts attach`)
-- `esteem deals contacts update` w: Update a person's fields (empty string clears, except --name)
-- `esteem deals contacts delete` w: Permanently delete a person — refused while they are still on a lead
-- `esteem deals contacts merge` w: Fold a duplicate person into another; the duplicate's lead links move first
-- `esteem deals companies list` r: List companies with optional search; with Finance, each row's INCOME / EXPENSE / NET - the money of ...
-- `esteem deals companies get` r: Get one company by `cmp_` id, by `#handle`, or by alias otherwise
-- `esteem deals companies create` w: Create a new company (requires --yes/--confirm)
-- `esteem deals companies update` w: Update alias/email/country/currency on one company (requires --yes/--confirm)
-- `esteem deals companies close` w: Close a company: retire it from new use, reversible with `reopen`; it keeps every project, estimate,...
-- `esteem deals companies reopen` w: Reopen a closed company. Alias: `restore`
-- `esteem deals companies delete` w: Delete a company for good — refused while any project, counterparty, contact, lead or estimate point...
-- `esteem deals companies handle` w: Rename the company's handle (its primary prefix): every project handle under it is rewritten, the ol...
-- `esteem deals companies look` w: Set the company's mark: --color, --icon, `--avatar <file>` or --no-avatar
-- `esteem deals companies internal` w: Mark the company internal (`on`: the studio's own direction - operations, dividends, transfers - lis...
-- `esteem deals companies options list` r: The list, in order
-- `esteem deals companies options add` w: Add an option at the end (needs the full Directory)
-- `esteem deals companies options rename` w: Rename an option (Owner/Admin)
-- `esteem deals companies options rm` w: Delete an option; its companies move to --move-to or lose the field (Owner/Admin)
-- `esteem deals companies options order` w: Set the order: every option of the list exactly once (Owner/Admin)
-- `esteem deals companies activity` r: The company's history newest first (its leads, estimates, projects, money and calls, each under your...
-- `esteem deals companies money` r: The company's money: payments on lines whose project is the company's, whoever the counterparty - in...
-- `esteem deals estimates list` r: List estimates with optional filters
-- `esteem deals estimates get` r: Get one estimate's header, notes, and graph-size summary
-- `esteem deals estimates held` r: The rows its live documents hold: a write of their money or scope is refused until the document is r...
-- `esteem deals estimates create` w: Create a new estimate (v1, draft) for a company
-- `esteem deals estimates build` w disk: Build the resource pool + task groups + templates from one TOML spec in a single call — the fast pat...
-- `esteem deals estimates edit` w disk: Edit an EXISTING estimate from one TOML patch — resources/periods/ stages/plan/cells upserted by hum...
-- `esteem deals estimates snapshot` r: Dump the whole editable state as ONE round-trippable TOML — edit it locally, then `apply` (ADR-0309)
-- `esteem deals estimates apply` w disk: Desired state: diff an edited snapshot against the live estimate and execute only the changes (rows ...
-- `esteem deals estimates update` w: Update header fields (name, company, currency, discount, locale). An estimate has no status of its o...
-- `esteem deals estimates archive` w: Archive an estimate (reversible)
-- `esteem deals estimates restore` w: Restore a previously archived estimate
-- `esteem deals estimates delete` w: Move an estimate to the trash (reversible for 30 days — see `trash`); `archive` is the lifecycle and...
+- `esteem deals leads files list` r: The files attached to a lead
+- `esteem deals leads files get` r: Download one file to disk
+- `esteem deals leads files add` w disk: Attach a local file to a lead (10 MB at most)
+- `esteem deals leads files delete` w: Delete a file: the row and the stored file
+- `esteem deals contacts list` r: The people behind the deals, with a search
+- `esteem deals contacts get` r: One person with every lead they are on
+- `esteem deals contacts create` w: Add a person; `leads contacts attach` puts them on a lead
+- `esteem deals contacts update` w: Change a person's fields; "" clears one (not --name)
+- `esteem deals contacts purge` w: Remove a person for good; refused while they are on a lead
+- `esteem deals contacts merge` w: Fold a duplicate person into another; their lead links move first
+- `esteem deals companies list` r: The companies; with Finance, each one's income, expense and net
+- `esteem deals companies get` r: One company by `cmp_` id, `#handle` or alias
+- `esteem deals companies create` w: Add a company
+- `esteem deals companies update` w: Change a company's fields, its look (--color, --icon, --avatar) or --internal
+- `esteem deals companies close` w: Close a company: out of new use, every link kept; `reopen` undoes it
+- `esteem deals companies reopen` w: Reopen a closed company
+- `esteem deals companies purge` w: Remove a company for good; refused while anything points at it
+- `esteem deals companies handle` w: Rename the company's handle; every project handle under it follows
+- `esteem deals companies money` r: The company's money: income, expense, net by month, and what is expected
+- `esteem deals estimates list` r: The estimates, with filters by company, status and words
+- `esteem deals estimates get` r: One estimate: header and notes; --grid the whole grid, --stats the figures
+- `esteem deals estimates create` w: Start an estimate (v1, a draft) for a company
+- `esteem deals estimates update` w: Change the header: name, company, currency, discount, locale
+- `esteem deals estimates snapshot` r: The whole editable estimate as one TOML file, to edit and `apply`
+- `esteem deals estimates apply` w disk: Send an edited snapshot back: only what differs is written
+- `esteem deals estimates validate` r: Every rule the app checks, with a ready fix command; fails on errors
+- `esteem deals estimates archive` w: Archive an estimate: out of the lists, kept whole
+- `esteem deals estimates unarchive` w: Bring an archived estimate back
+- `esteem deals estimates delete` w: Move an estimate to the trash (30 days to restore it)
 - `esteem deals estimates trash list` r: The estimates in the trash
 - `esteem deals estimates trash restore` w: Take an estimate out of the trash, as it was (archived stays archived)
-- `esteem deals estimates trash purge` w: Permanently delete a trashed estimate with its plan, pool, exports and events (NOT reversible)
-- `esteem deals estimates duplicate` w: Duplicate into a standalone copy (its own chain) — `versions create` is the same-lineage branch inst...
+- `esteem deals estimates trash purge` w: Remove a deleted estimate for good, with its plan, pool and exports
+- `esteem deals estimates duplicate` w: Copy an estimate into a standalone one; `versions create` branches it
+- `esteem deals estimates versions list` r: List every version in this estimate's lineage
+- `esteem deals estimates versions create` w: Branch a new version off an existing one; it becomes the current version
+- `esteem deals estimates versions current` w: Make this version the current one of its chain
+- `esteem deals estimates versions rename` w: Name a version ("" clears)
 - `esteem deals estimates notes get` r: Read the private notes
 - `esteem deals estimates notes set` w: Set the private notes
 - `esteem deals estimates brief get` r: Read the estimate's brief answers (question key -> answer)
@@ -113,7 +75,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals estimates periods list` r: List an estimate's periods in order
 - `esteem deals estimates periods create` w: Add a period (a column on the Plan/Allocation grid)
 - `esteem deals estimates periods update` w: Rename or re-date an existing period
-- `esteem deals estimates periods delete` w: Delete a period, moving its allocation cells to another one (--move-to) or deleting them with it (--...
+- `esteem deals estimates periods delete` w: Delete a period; its cells move to another or go with it
 - `esteem deals estimates periods reorder` w: Set the display order of every period on an estimate in one call
 - `esteem deals estimates stages list` r: List an estimate's stages in order
 - `esteem deals estimates stages create` w: Add a stage (project phase)
@@ -127,116 +89,115 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals estimates plan reorder` w: Set the display order of every plan line on an estimate in one call
 - `esteem deals estimates plan refresh` w: Re-copy the task-group code/name from a linked plan line's catalog item
 - `esteem deals estimates plan set-periods` w: Mark which periods a plan line is "active" in (Roadmap display only)
-- `esteem deals estimates plan apply-template` w: Apply a service template's whole role composition to a plan line — replaces existing allocations, au...
+- `esteem deals estimates plan apply-template` w: Lay a service template's roles onto a plan line
 - `esteem deals estimates allocation list` r: List allocation lines, optionally filtered by plan line/period/role
-- `esteem deals estimates allocation set` w: Upsert (plan line, role, period) cells — the recommended command; `--file cells.toml` batches many c...
-- `esteem deals estimates allocation create` w: Raw: create an allocation line with every field explicit; a cell (plan line, role, period) that alre...
+- `esteem deals estimates allocation set` w: Set the quantity of cells (plan line, role, period); the usual way
+- `esteem deals estimates allocation create` w: Raw: create an allocation line with every field explicit
 - `esteem deals estimates allocation update` w: Raw: patch an existing allocation line
 - `esteem deals estimates allocation delete` w: Delete one or more allocation lines (many ids = one connection)
 - `esteem deals estimates allocation reorder` w: Set the display order of every allocation line on an estimate in one call
-- `esteem deals estimates versions list` r: List every version in this estimate's lineage
-- `esteem deals estimates versions create` w: Branch a new version off an existing one; it becomes the current version
-- `esteem deals estimates versions current` w: Make this version the current one of its chain
-- `esteem deals estimates versions rename` w: Name a version ("" clears)
 - `esteem deals estimates export list` r: List an estimate's saved export configurations
 - `esteem deals estimates export create` w: Create a new export configuration
 - `esteem deals estimates export update` w: Edit an export's name and/or config (config flags merge onto the existing one)
 - `esteem deals estimates export delete` w: Delete an export configuration
 - `esteem deals estimates export download` r: Generate and download the PDF to a local file
 - `esteem deals estimates export link` r: Get a short-lived signed URL to download the PDF in a browser (no login)
-- `esteem deals estimates events list` r: List the estimate's events, newest first
-- `esteem deals estimates legal-entities list` r: List the org's invoicing/legal entities
-- `esteem deals estimates legal-entities get` r: Get one invoicing entity by id (omit the id for the org's default)
-- `esteem deals estimates summary` r: Quick stats + validation — is this estimate correctly filled in
-- `esteem deals estimates validate` r: Validation only — the full rule report with fix hints; exits non-zero on errors so scripted/agent fl...
-- `esteem deals documents list` r: The registry, newest first, read by pages; --company, --type, --status, --estimate, --search narrow ...
-- `esteem deals documents show` r: One document by its number (ELG-884): its rows, payments, history, files
-- `esteem deals documents types list` r: Every one of them; DOCS = its live documents (an Owner or Admin sees the count)
-- `esteem deals documents types set` w: A new type, or one changed by --id: only the flags given
-- `esteem deals documents types rm` w: Remove an organisation's own type (the built-in five stay)
-- `esteem deals documents templates list` r: Every one of them; DOCS = the live documents made from it (an Owner or Admin sees the count)
-- `esteem deals documents templates show` r: One template: its sections, its design and text in each language
-- `esteem deals documents templates set` w: A new template, or one changed by --id: only the flags given
-- `esteem deals documents templates draw` r machine: Its pages as SVG files, on the built-in sample, a document of its type or an estimate's rows
-- `esteem deals documents templates rename` w: Change a template's name only
-- `esteem deals documents templates duplicate` w: A copy of a template (never the default; no --name = «<name> (копия)»)
-- `esteem deals documents templates default` w: Make a template its type's default
-- `esteem deals documents templates archive` w: Hide a template from the pickers (the type's default is refused); `list --archived` shows it
-- `esteem deals documents templates restore` w: Bring an archived template back
-- `esteem deals documents templates rm` w: Remove a template (a type's default stays: make another the default first)
-- `esteem deals documents create` w: A new document, the create window's choices and defaults (--dry-run shows it, stores nothing), or a ...
-- `esteem deals documents update` w: Change a draft, or correct a paper brought in with its status: its number always, text and rows whil...
-- `esteem deals documents sections list` r: A document's sections in their order: id, kind, on, title (--json: each whole)
-- `esteem deals documents sections add` w: A new section of a kind: title, parties, text, rows, totals, timeline, resources, summary, estimate ...
-- `esteem deals documents sections set` w disk: A section changed whole from a file of its JSON (`sections list --json` gives it); its id names it
-- `esteem deals documents sections move` w: Move a section after another (--after unset = first)
-- `esteem deals documents sections rm` w: Remove a section
-- `esteem deals documents design show` r: The organisation's design: its overrides of the built-in look (unset = built in)
-- `esteem deals documents design set` w disk: Save the organisation's design whole from a file of its JSON (`design show --json` gives it)
-- `esteem deals documents design logo` w: The paper's logo: a PNG, JPEG or SVG file up to 1 MB uploaded, or --off for none
-- `esteem deals documents print` r disk: A document's PDF as the server lays it out
-- `esteem deals documents pages` r machine: A document's pages as SVG files
-- `esteem deals documents status` w: Move a document's status: draft, sent, signed, accepted, void (paid: the transactions matched in Fin...
-- `esteem deals documents rm` w: Delete a draft (its number goes back when it was the last)
-- `esteem deals documents replace` w: «Заменить новым»: a draft of the same type, rows and text; this one goes void when it is signed
+- `esteem deals documents list` r: The registry, newest first; filters by company, type, status, estimate
+- `esteem deals documents get` r: One document by its number: its rows, payments, history, files
+- `esteem deals documents create` w: A new document, or a paper brought in with its number and status
+- `esteem deals documents update` w: Change a draft, or correct a paper brought in
+- `esteem deals documents status` w: Move the status: draft, sent, signed, accepted, void
+- `esteem deals documents replace` w: A new draft in this one's place; this one goes void when it is signed
 - `esteem deals documents close` w: Close a partly paid invoice at the paid amount
-- `esteem deals documents file list` r: The document's files: id, name, size, when
-- `esteem deals documents file get` r: A file (by its id or name): its download link for 15 minutes, or the file itself into --out
-- `esteem deals documents file rm` w: Remove a file from the document
-- `esteem deals documents attach` w disk: Attach a file (the signed scan) to a document
-- `esteem deals documents link` w: The public link: --open prints it, --close closes it
-- `esteem deals documents invite` w: Share with an address: a guest reads the document's company; nobody yet = an invitation
-- `esteem deals documents estimates` r: A company's estimates as its guest reads them: sent or approved, or named by a live document; the se...
-- `esteem deals documents projects` r: A company's projects as its guest reads them: health, the last update's first line, the estimates th...
-- `esteem deals documents companies` r: The companies a paper may be made for: your recent ones first, then by handle; Finance's contractors...
-- `esteem deals comments list` r: The threads you read, oldest first; narrowed by company, object and state
-- `esteem deals comments show` r: One thread: its object, block, the block's words when it began, every message
-- `esteem deals comments add` w: A word on a whole document (--doc), on words of its text (--doc --quote) or on an estimate (--estima...
-- `esteem deals comments reply` w: A reply to a thread; --share opens a team's thread to the company
-- `esteem deals comments resolve` w: Resolve a thread, or --reopen it
-- `esteem deals comments file` r: A message's file: its download link for 15 minutes
-- `esteem deals comments team` r: Who a comment may name (--mention): the team that reads Deals
-- `esteem deals resources list` r: List catalog resources with optional filters
-- `esteem deals resources get` r: Get one resource by id
-- `esteem deals resources create` w: Create a new catalog resource
-- `esteem deals resources update` w: Update code/name/category/rates/description
-- `esteem deals resources archive` w: Archive a resource (soft-delete)
-- `esteem deals resources restore` w: Restore a previously archived resource
-- `esteem deals resources delete` w: Move a resource to the trash (see `trash`); estimate resource pools linking it keep their name and r...
-- `esteem deals resources trash list` r: What is in the resources' trash: categories, and the roles trashed on their own
-- `esteem deals resources trash restore` w: Take a role (`prd_`) or a category (`pf_`, with the roles trashed with it) out of the trash; pool li...
-- `esteem deals resources trash purge` w: Permanently delete a trashed role or category (with its roles) - NOT reversible; refused while a pro...
-- `esteem deals resources categories list` r: List every category
-- `esteem deals resources categories create` w: Create a new category
-- `esteem deals resources categories update` w: Update a category's name/color
-- `esteem deals resources categories delete` w: Move a category and its resources to the trash (`esteem deals resources trash`); estimate resource p...
-- `esteem deals resources export` r: Export the whole catalog to TOML
-- `esteem deals resources import` w disk: Import/upsert resources from a TOML file (by `code`)
-- `esteem deals services list` r: List catalog groups/services, compact (no nested template detail)
-- `esteem deals services show` r: One item's full detail — every template, every template's role lines
-- `esteem deals services create-item` w: Add a group (category) or leaf service
-- `esteem deals services update-item` w: Edit a group/service's parent, track, phase, code, or name
-- `esteem deals services archive-item` w: Archive a group/service (soft-delete)
-- `esteem deals services restore-item` w: Restore a previously archived group/service
-- `esteem deals services delete-item` w: Move a group/service and its templates to the trash (see `trash`); plan lines linking it keep their ...
-- `esteem deals services reorder-items` w: Set the display order of sibling groups/services in one call
-- `esteem deals services create-template` w: Add a service variant (Basic/Pro/Max) with its role composition
-- `esteem deals services update-template` w: Edit a template's fields and/or replace its whole role set
-- `esteem deals services delete-template` w: Move a template to the trash (reversible for 30 days — see `trash`)
-- `esteem deals services trash list` r: What is in the catalog's trash
-- `esteem deals services trash restore` w: Take a service or group (`ci_`) or a template (`ctpl_`) out of the trash, with what went with it; pl...
-- `esteem deals services trash purge` w: Permanently delete a trashed service, group (with its services) or template (NOT reversible)
-- `esteem deals catalog tracks list` r: The tracks in order, with their key and how many catalog items are on each
+- `esteem deals documents delete` w: Delete a draft for good (its number goes back when it was the last)
+- `esteem deals documents sections list` r: A document's sections in their order: id, kind, on, title (--json: each whole)
+- `esteem deals documents sections add` w: Add a section of a kind: title, parties, text, rows, totals and more
+- `esteem deals documents sections set` w disk: Change a section whole from a file of its JSON; its id names it
+- `esteem deals documents sections move` w: Move a section after another (--after unset = first)
+- `esteem deals documents sections delete` w: Remove a section
+- `esteem deals documents print` r disk: The document's PDF as the server lays it out; --svg its pages
+- `esteem deals documents files list` r: The document's files: id, name, size, when
+- `esteem deals documents files get` r: One file by id or name: its link for 15 minutes, or the file into --out
+- `esteem deals documents files add` w disk: Attach a file (the signed scan) to a document
+- `esteem deals documents files delete` w: Remove a file from the document
+- `esteem deals documents share` w: The public link (--open, --close), or share with an address
+- `esteem deals catalog resources list` r: The catalog's resources (roles) with their rates
+- `esteem deals catalog resources get` r: One resource by id
+- `esteem deals catalog resources create` w: Add a resource to the catalog
+- `esteem deals catalog resources update` w: Change a resource's code, name, category, rates or description
+- `esteem deals catalog resources archive` w: Archive a resource: out of the pickers, kept in estimates
+- `esteem deals catalog resources unarchive` w: Bring an archived resource back
+- `esteem deals catalog resources delete` w: Move a resource to the trash
+- `esteem deals catalog resources trash list` r: What is in the resources' trash: categories, and the roles trashed on their own
+- `esteem deals catalog resources trash restore` w: Bring a deleted resource or category back
+- `esteem deals catalog resources trash purge` w: Remove a deleted resource or category for good
+- `esteem deals catalog resources categories list` r: List every category
+- `esteem deals catalog resources categories create` w: Create a new category
+- `esteem deals catalog resources categories update` w: Update a category's name/color
+- `esteem deals catalog resources categories delete` w: Move a category and its resources to the trash
+- `esteem deals catalog resources export` r: The whole resource catalog as one TOML file
+- `esteem deals catalog resources apply` w disk: Send an edited export back: resources are matched by code, new ones created
+- `esteem deals catalog services list` r: The groups and services, one line each
+- `esteem deals catalog services get` r: One group or service whole: every template and its role lines
+- `esteem deals catalog services create` w: Add a group or a service
+- `esteem deals catalog services update` w: Change a group's or service's parent, track, phase, code or name
+- `esteem deals catalog services archive` w: Archive a group or service: out of the pickers, kept in estimates
+- `esteem deals catalog services unarchive` w: Bring an archived group or service back
+- `esteem deals catalog services delete` w: Move a group or service and its templates to the trash
+- `esteem deals catalog services reorder` w: Set the order of sibling groups or services in one call
+- `esteem deals catalog services templates create` w: Add a variant of a service with its role composition
+- `esteem deals catalog services templates update` w: Change a template's fields or replace its whole role set
+- `esteem deals catalog services templates delete` w: Move a template to the trash (30 days to restore it)
+- `esteem deals catalog services trash list` r: What is in the catalog's trash
+- `esteem deals catalog services trash restore` w: Bring a deleted service, group or template back
+- `esteem deals catalog services trash purge` w: Remove a deleted service, group or template for good
+- `esteem deals catalog tracks list` r: The tracks in order, with their key and how many services are on each
 - `esteem deals catalog tracks add` w: Add a track
 - `esteem deals catalog tracks rename` w: Rename a track (its key stays)
 - `esteem deals catalog tracks color` w: Change a track's colour (one of the calendar's twelve)
-- `esteem deals catalog tracks rm` w: Remove a track, moving its items to another first
+- `esteem deals catalog tracks delete` w: Delete a track, moving its services to another first
 - `esteem deals catalog tracks reorder` w: Put the given tracks first, in this order; the rest follow as they were
-- `esteem finance projects list` r: List projects, optionally scoped to one company
-- `esteem finance projects get` r: Get one project by `prj_` id
-- `esteem finance projects create` w: Create a new project (requires --yes/--confirm)
-- `esteem finance projects update` w: Update one project — PATCH, only the flags you pass change; "" clears
-- `esteem finance projects apply` w disk: Apply an edited `projects list` TSV: update changed rows, create id-less ones
-- `esteem finance projects trash` w: Move a project to the trash (reversible) — refused while obligation lines point at it
-- `esteem finance projects restore` w: Restore a deleted project and what its trash took (member grants do NOT come back)
-- `esteem finance projects delete` w: Permanently delete a trashed project (NOT reversible — see `trash` instead)
+- `esteem deals settings stages list` r: List the org's lead stages in pipeline order
+- `esteem deals settings stages create` w: Add a stage
+- `esteem deals settings stages update` w: Rename a stage and/or change its color
+- `esteem deals settings stages delete` w: Delete a stage, moving its leads (archived too) to --move-to first
+- `esteem deals settings stages reorder` w: Set the pipeline order of every stage in one call
+- `esteem deals settings sources list` r: List the org's values in configured order
+- `esteem deals settings sources create` w: Add a value
+- `esteem deals settings sources update` w: Rename a value
+- `esteem deals settings sources delete` w: Delete a value: its leads move to --move-to, or lose the value without it
+- `esteem deals settings sources reorder` w: Set the order of every value in one call
+- `esteem deals settings reasons list` r: List the org's values in configured order
+- `esteem deals settings reasons create` w: Add a value
+- `esteem deals settings reasons update` w: Rename a value
+- `esteem deals settings reasons delete` w: Delete a value: its leads move to --move-to, or lose the value without it
+- `esteem deals settings reasons reorder` w: Set the order of every value in one call
+- `esteem deals settings fields list` r: The custom fields in order, then which built-in fields the card hides
+- `esteem deals settings fields add` w: Add a custom field of a type (text | number | date)
+- `esteem deals settings fields rename` w: Rename a custom field
+- `esteem deals settings fields remove` w: Remove a custom field and every lead's value of it
+- `esteem deals settings fields reorder` w: Put the given custom fields first, in this order; the rest follow as they were
+- `esteem deals settings fields show` w: Show built-in fields on the lead card again
+- `esteem deals settings fields hide` w: Hide built-in card fields from the lead card
+- `esteem deals settings industries list` r: The list, in order
+- `esteem deals settings industries add` w: Add an option at the end of a list
+- `esteem deals settings industries rename` w: Rename an option [admin]
+- `esteem deals settings industries delete` w: Delete an option; its companies move to --move-to or lose the field [admin]
+- `esteem deals settings industries reorder` w: Set the order: every option of the list exactly once [admin]
+- `esteem deals settings doc-types list` r: Every one of them; DOCS = its live documents (an Owner or Admin sees the count)
+- `esteem deals settings doc-types set` w: A new type, or one changed by --id: only the flags given
+- `esteem deals settings doc-types delete` w: Remove an organisation's own type (the built-in five stay)
+- `esteem deals settings doc-templates list` r: The templates; DOCS = the live documents made from each
+- `esteem deals settings doc-templates get` r: One template: its sections, its design and text in each language
+- `esteem deals settings doc-templates set` w: A new template, or one changed by --id: only the flags given
+- `esteem deals settings doc-templates draw` r machine: A template drawn as SVG pages on a sample, a document or an estimate
+- `esteem deals settings doc-templates rename` w: Change a template's name only
+- `esteem deals settings doc-templates duplicate` w: A copy of a template (never the default; no --name = «<name> (копия)»)
+- `esteem deals settings doc-templates default` w: Make a template its type's default
+- `esteem deals settings doc-templates archive` w: Hide a template from the pickers; `list --archived` shows it
+- `esteem deals settings doc-templates unarchive` w: Bring an archived template back
+- `esteem deals settings doc-templates delete` w: Remove a template (a type's default stays: make another the default first)
+- `esteem deals settings doc-design get` r: The organisation's design: its overrides of the built-in look (unset = built in)
+- `esteem deals settings doc-design set` w disk: Save the design whole from a file of its JSON
+- `esteem deals settings doc-design logo` w: The paper's logo: a PNG, JPEG or SVG file up to 1 MB uploaded, or --off for none
+- `esteem deals settings team` r: The members a lead may name as responsible: id, name, title

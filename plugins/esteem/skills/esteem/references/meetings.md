@@ -2,32 +2,30 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem hub meetings list` r: The calls you can read, newest first — 30 days and 50 rows unless asked otherwise. This is the orien...
-- `esteem hub meetings get` r: One call's card: header, access basis, participants with their time in the room, shares and links
-- `esteem hub meetings transcript` r: What was said. `--range HH:MM-HH:MM` reads part of it, `--speakers` says who talked and how much, `-...
-- `esteem hub meetings people` r: Who you have been in calls with, most often first — the whole archive unless you narrow it. Use it t...
-- `esteem hub meetings suggestions` r: Where a session probably holds more than one conversation. Reading only: nothing here or on the serv...
-- `esteem hub meetings split` w: Cut a call into pieces at one or more timecodes. The first piece keeps the id and the title; shares ...
-- `esteem hub meetings merge` w: Join a call to the one beside it. The earlier survives; visibility is the stricter
-- `esteem hub meetings rename` w: Give a call its own name, or `--clear` it back to the session's topic
-- `esteem hub meetings visibility` w: Decide who may read one call: `private` or `participants`
-- `esteem hub meetings link` w: Attach a call to the work it was about: one of `--project`, `--lead`, `--company`
-- `esteem hub meetings unlink` w: Detach one, by the `mlk_` id `links` prints
-- `esteem hub meetings links` r: The calls attached to a project, a lead or a company — the ones you can read
-- `esteem hub meetings share` w: Give a call to the team or to named people. `--range` cuts the stretch out first
-- `esteem hub meetings unshare` w: Take a share back
-- `esteem hub meetings shares` r: Who a call has been given to
-- `esteem hub meetings default` w: Your own default for calls you host: `private` or `participants`
-- `esteem hub meetings summary` r: The provider's own account of the whole session, as markdown. Needs access to every call of it
-- `esteem hub meetings digest` r: A window of meetings as one document: date, topic, overview, next steps
-- `esteem hub meetings recording` r: Where the recording is and what it holds. `--passcode` prints the code and says so in the server's l...
-- `esteem hub meetings recording-set` w: Record where your own copy of a recording lives
-- `esteem hub meetings connect` w: Connect a provider account (Owner/Admin). The secret comes from an environment variable, never from ...
-- `esteem hub meetings disconnect` w: Stop syncing, keeping the archive (Owner/Admin). Deleting it with `--delete-data` takes the integrat...
-- `esteem hub meetings status` r: Is the integration healthy, and how much has it fetched? Exits 1 when it is broken
-- `esteem hub meetings sync` w: Ask for a sync now - anyone with meetings access. `--full` re-walks the archive, `--from` re-walks f...
-- `esteem hub meetings transfer-owner` w: Hand the integration to another member — the only way its owner changes, and only the current owner ...
-- `esteem hub meetings users list` r: Every provider user, busiest first, with how many sessions each hosted (owner only)
-- `esteem hub meetings users refresh` w: Re-read the account's user list and re-run the e-mail matcher (owner only)
-- `esteem hub meetings users map` w: Say which member a provider user is (owner only). Their calls that nobody has decided about take tha...
-- `esteem hub meetings users unmap` w: Say that a provider user is nobody here (owner only). Recorded as a decision, so the e-mail matcher ...
+- `esteem work meetings list` r: The calls you can read, newest first: 30 days, 50 rows. Start here
+- `esteem work meetings get` r: One call's card: header, access basis, participants, shares and links
+- `esteem work meetings transcript` r: What was said; --range a part of it, --speakers who talked and how much
+- `esteem work meetings summary` r: The provider's own summary of the whole session, as markdown
+- `esteem work meetings digest` r: A window of calls as one document: date, topic, overview, next steps
+- `esteem work meetings people` r: Who you have been in calls with, most often first
+- `esteem work meetings rename` w: Give a call its own name, or --clear it back to the session's topic
+- `esteem work meetings visibility` w: Who may read a call: private or participants; --default for new calls
+- `esteem work meetings split` w: Cut a call at one or more timecodes; --suggest proposes where
+- `esteem work meetings merge` w: Join a call to the one beside it; the earlier one survives
+- `esteem work meetings recording get` r: Where the recording is and what it holds; --passcode prints the code
+- `esteem work meetings recording set` w: Record where your own copy of a recording lives
+- `esteem work meetings links list` r: The calls attached to a project, a lead or a company that you can read
+- `esteem work meetings links add` w: Attach a call to its work: one of --project, --lead, --company
+- `esteem work meetings links delete` w: Detach one, by the `mlk_` id `links list` prints
+- `esteem work meetings shares list` r: Who a call has been given to
+- `esteem work meetings shares add` w: Give a call to the team or to named people; --range cuts a stretch out
+- `esteem work meetings shares delete` w: Take a share back, by the `msh_` id `shares list` prints
+- `esteem work meetings connection status` r: Is the sync healthy, and how much has it fetched? Exits 1 when broken
+- `esteem work meetings connection connect` w: Connect a provider account; the secret comes from the environment. [admin]
+- `esteem work meetings connection disconnect` w: Stop syncing, keeping the archive. [admin]
+- `esteem work meetings connection sync` w: Ask for a sync now; --full or --from re-walk the archive. [admin]
+- `esteem work meetings connection transfer-owner` w: Hand the integration to another member. [its owner]
+- `esteem work meetings connection users list` r: Every provider user, busiest first, with the sessions each hosted
+- `esteem work meetings connection users refresh` w: Re-read the account's user list and match the e-mails again
+- `esteem work meetings connection users map` w: Say which member a provider user is
+- `esteem work meetings connection users unmap` w: Say that a provider user is nobody here; their calls go back to private

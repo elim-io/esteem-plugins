@@ -2,47 +2,29 @@
 
 Generated from the CLI by `cargo run --example skill`; edit the CLI's help, never this file. `r` reads, `w` writes (`--dry-run`, then `--yes` once the person agrees); `disk` needs a local file, `machine` the person's own machine. Flags: `esteem <command> --schema`.
 
-- `esteem station gen image` w machine: Images from a prompt (the default medium)
-- `esteem station gen speech` w machine: Text to speech: the text, `-` or a pipe on stdin, or --file, written as -o (.mp3, .wav or .ogg)
-- `esteem station gen sound` w machine: A sound effect from a description, written as -o (.mp3, .wav or .ogg)
-- `esteem station gen music` w machine: Music from a prompt, written as -o (.mp3; lyria also .wav): lyria (default, a whole song, its length...
-- `esteem station gen video` w machine: A clip from a prompt, a first frame or reference videos: the draft by default (seedance 480p 5 s), -...
-- `esteem station gen history` r machine: What this machine generated: time, model, cost, prompt, files
-- `esteem station edit image` w machine: Edit images (the default medium)
-- `esteem station edit voice` w machine: A recording in another voice, its words, timing and delivery kept, written as -o (.mp3, .wav or .ogg...
-- `esteem station edit clean` w machine: A recording's speech without its background noise, written as -o (.mp3). Up to an hour, by the minut...
-- `esteem station edit video` w machine: Edit a clip (a local file, or one of the last 24 hours by its generation), or extend it
-- `esteem station cost` r: What a request would cost before running it, at the price its lease would hold
-- `esteem station batch` w machine: One request per row of a CSV, one lease per model
-- `esteem station transcribe` w machine: Speech to text of an audio or video file (wav, mp3, m4a, ogg, flac, opus; `-` reads stdin): the text...
-- `esteem station voices list` r machine: The voices a speech model speaks with (the default action): the id, the name, the language
-- `esteem station voices clone` w machine: A voice made from recordings of one speaker, in the ElevenLabs account of the key your lease uses, s...
-- `esteem station voices rm` w machine: Delete a voice you made from the ElevenLabs account (a voice id or name)
-- `esteem station video promote` w machine: A seedance draft of `gen video` (480p, made in BytePlus's draft mode, kept 14 days) re-rendered at 1...
-- `esteem station settle` w machine: Collect the seedance and kling clips a stopped command left rendering at the vendor: each is fetched...
-- `esteem station shots new` r machine: Write a commented shots.toml into DIR (made if missing): a 5-shot 28 s ad to change
-- `esteem station shots estimate` r machine: What the shot list costs: per shot its stills (3 seedream candidates where the still is not there ye...
-- `esteem station shots run` w machine: Make one take of a shot through `esteem station gen video` (every stop of the spend gate applies): a...
-- `esteem station shots approve` r machine: Approve a shot: its last draft (or --take G) makes it draft-approved, the final runs from that draft...
-- `esteem station shots status` r machine: Each shot: its status, drafts and finals made of takes_max, what it spent and what is left of its pl...
-- `esteem station shots board` w machine: The storyboard in Figma: storyboard.fx and storyboard.toml written beside the shot list, then `estee...
-- `esteem station predict` w disk: Where people look in the first seconds of viewing a picture, as two open models forecast it (SUM, AA...
-- `esteem station models` r: The models you can run, by medium, with their price
-- `esteem station keys list` r: The keys you see
-- `esteem station keys set` w: Set a vendor's key, read from stdin: `esteem station keys set openai --yes < key.txt`
-- `esteem station keys delete` w: Delete a key (`pky_`)
-- `esteem station limits list` r: The limits you see, broadest first
-- `esteem station limits set` w: Set one target's limit whole
+- `esteem station models` r: The models you can run, by words or by medium, with their price; `models <model>` is its inputs
+- `esteem station run` w machine: Run any model: `run <model> ["<prompt>"] [name=value ...]`, checked against the model's schema befor...
+- `esteem station jobs` w machine: What this machine ran; `jobs <id>` one run; `jobs --yes` collects what a stopped run left at the ven...
 - `esteem station usage` r: A month of Station's spend through your sight, by model, project, team, person, kind, key or day
-- `esteem station skill list` r: The skills you see: whose, their version, the version here
-- `esteem station skill show` r: One file of a skill: `<skill>` (its SKILL.md) or `<skill>/<path>`; with no name, the list
-- `esteem station skill history` r: A skill's kept versions, newest first
-- `esteem station skill run` w machine: Run a recipe on this machine: `<skill>/<recipe>`, a skill with one recipe, or a local .toml; checked...
-- `esteem station skill rm` w: A skill deleted with its versions (its author, an Owner or Admin)
-- `esteem station skill requests` r: The requests to publish that wait (Owners and Admins); with a name, what it would publish
-- `esteem station skill approve` w: A request published as you read it (Owners and Admins)
-- `esteem station skill decline` w: A request declined (Owners and Admins), or your own taken back
-- `esteem station airlock list` r: Airlock's requests: yours, and as a decider (an admin, a team lead) the others' of seven days
-- `esteem station airlock decide` w: Approve (`--approve`) or decline a pending request that is not yours
-- `esteem figma fonts list` r: The library you see: each family, its files, tags, licence, who sees it and who added it
-- `esteem figma fonts share` w: Who sees a family: `--public` the whole organisation, `--private` its author, owners, admins and the...
+- `esteem station skills list` r: The skills you see: whose, their version, the version here
+- `esteem station skills show` r: One file of a skill: `<skill>` (its SKILL.md) or `<skill>/<path>`; with no name, the list
+- `esteem station skills history` r: A skill's kept versions, newest first
+- `esteem station skills run` w machine: Run a recipe on this machine: `<skill>/<recipe>`, a skill with one recipe, or a local .toml; checked...
+- `esteem station skills rm` w: A skill deleted with its versions (its author, an Owner or Admin)
+- `esteem station skills requests` r: The requests to publish that wait (Owners and Admins); with a name, what it would publish
+- `esteem station skills approve` w: A request published as you read it (Owners and Admins)
+- `esteem station skills decline` w: A request declined (Owners and Admins), or your own taken back
+- `esteem station brands list` r: The organisation's brands, or one project's (`--project prj_...`)
+- `esteem station brands show` r: One brand: its project, folder, kit, colours, logos and fonts
+- `esteem station brands new` w: A new brand
+- `esteem station brands set` w: Change a brand: a list given replaces the whole list; `--no-project`, `--no-folder`, `--no-kit` clea...
+- `esteem station brands rm` w: Delete a brand (its project, folder, kit and fonts stay)
+- `esteem station fonts list` r: The library you see: each family, its files, tags, licence, who sees it and who added it
+- `esteem station fonts share` w: Who sees a family: `--public` the whole organisation, `--private` its author, owners, admins and the...
+- `esteem station settings keys list` r: The keys you see
+- `esteem station settings keys set` w: Set a vendor's key, read from stdin: `esteem station settings keys set openai --yes < key.txt`
+- `esteem station settings keys delete` w: Delete a key (`pky_`)
+- `esteem station settings limits list` r: The limits you see, broadest first
+- `esteem station settings limits set` w: Set one target's limit whole
+- `esteem station requests list` r: Airlock's requests: yours, and as a decider (an admin, a team lead) the others' of seven days
+- `esteem station requests decide` w: Approve (`--approve`) or decline a pending request that is not yours
