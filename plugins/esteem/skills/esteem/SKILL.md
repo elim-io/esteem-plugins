@@ -41,7 +41,8 @@ them: read `references/files.md` first.
 
 - Every command stands under one of six section words: `esteem deals|work|finance|org|station|dock`; your
   own under `esteem account`; `esteem find`, `esteem history`, `esteem feedback`, `esteem upgrade` at the top.
-- `esteem find "<task>"`: the commands that fit, best first, with the first one's flags.
+- `esteem find "<task>"`: the commands that fit, best first, with the first one's flags; signed in, then the
+  services' methods (`services:`) and Station's models (`models:`) that fit, each with the line to run.
 - `esteem <command> --schema`: its flags, section, read or write.
 - A write: `--dry-run` first (nothing sent), then `--yes` once the person agrees. Never a shell loop of
   single calls: use the command's `--file`, `apply` or `bulk` form.
