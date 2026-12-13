@@ -19,7 +19,7 @@ when someone asks why video costs so much. One clip alone: `references/station-v
   person's yes is the one thing never to do.
 - One paid call at a time, and no take (`--set step=draft|final`) before the person approved the plan (a probe of one shot excepted).
   No person to answer: plan, stills and drafts within the stated budget, then stop.
-- A take stopped mid-render (Ctrl-C, a timeout) is paid and still rendering: `esteem station jobs --yes` brings its clip to
+- A take stopped mid-render (Ctrl-C, a timeout) is paid and still rendering: `esteem station jobs collect --yes` brings its clip to
   the same file. Never run it again instead.
 - The shot list is a recipe (`shots`, the organisation's skill): every step below is `esteem station skills run
   <ad-dir>/shots.toml` with `--set step=<step>`; with no `step` it prices the whole ad, nothing spent.
@@ -181,6 +181,6 @@ timeline = "a timed prompt: whole seconds, continuous, ends at the clip's length
 What each takes: `esteem <command> --schema`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
-- `esteem station skills run`: `--json`, `--set`, `--out` (`-o`), `--project`, `--yes` (`-y`), `--max-cost`, `--dry-run`
-- `esteem station jobs`: `--yes` (`-y`), `--json`, `--dry-run`
+- `esteem station skills run`: `--json`, `--set`, `--output` (`-o`), `--project`, `--yes`, `--max-cost`, `--dry-run`
+- `esteem station jobs`: `--limit` (`-n`), `--json`
 <!-- /flags -->

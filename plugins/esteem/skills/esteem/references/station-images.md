@@ -103,5 +103,5 @@ What each takes: `esteem <command> --schema`. A model's inputs (`name=value`) ar
 <model>`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
-- `esteem station run`: `--estimate`, `--dry-run`, `--from`, `--column`, `--concurrency`, `--no-wait`, `--out` (`-o`), `--open`, `--project`, `--approval`, `--json`, `--yes` (`-y`), `--max-cost`
+- `esteem station run`: `--estimate`, `--dry-run`, `--from`, `--column`, `--concurrency`, `--no-wait`, `--output` (`-o`), `--open`, `--project`, `--approval`, `--json`, `--yes`, `--max-cost`
 <!-- /flags -->

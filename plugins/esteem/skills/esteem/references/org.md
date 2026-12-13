@@ -43,8 +43,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem org members access legal-entities` w: Set the legal entities whose accounts a member sees: the whole grant
 - `esteem org members access companies` w: Set the companies a member may open: the flags are the whole grant
 - `esteem org members pay list` r: A member's pay terms, newest first
-- `esteem org members pay add` w: A new term for a member
-- `esteem org members pay set` w: Change a term: only what you pass
+- `esteem org members pay create` w: A new term for a member
+- `esteem org members pay update` w: Change a term: only what you pass
 - `esteem org members pay delete` w: Delete a term, for good
 - `esteem org members remove` w: Remove a member: they leave the organisation, nothing goes to a trash
 - `esteem org members restore` w: Bring a removed member back with their role and every grant
@@ -66,7 +66,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem comments restore` w: Bring a deleted comment of a task or a project back within 30 days
 - `esteem comments resolve` w: Resolve a thread of a document or an estimate, or --reopen it
 - `esteem comments people` r: Who a comment on a document or an estimate may name with --mention
-- `esteem comments files add` w disk: Add a file to your own comment on a task or a project, at most 10 a comment
+- `esteem comments files upload` w disk: Add a file to your own comment on a task or a project, at most 10 a comment
 - `esteem comments files get` r: A file of a document's or an estimate's message: its download link for 15 minutes
-- `esteem history text list` r: The text's newest 50 revisions: when, why, who, the version, the text's first line
+- `esteem history text list` r: The text's newest 50 revisions: when, why, who, the version, the first line
 - `esteem history text restore` w: Put a revision's text back, merged with what was typed since `--base-version`

@@ -41,7 +41,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work tasks apply` w disk: Send back an edited `tasks list --group none` table, all or nothing
 - `esteem work tasks undo` w: Undo a batch of a bulk edit, an apply or a delete
 - `esteem work tasks files list` r: A task's files: its own and its comments'
-- `esteem work tasks files add` w disk: Upload a file to a task
+- `esteem work tasks files upload` w disk: Upload a file to a task
 - `esteem work tasks files delete` w: Delete a file for good; a comment's file: its author, an Owner or an Admin
 - `esteem work tasks files url` r: A signed read link to a file, valid 15 minutes
 - `esteem work tasks checkpoints` r: A month's checkpoints: date, state, the tasks that block each, the project
@@ -59,11 +59,11 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work meetings recording get` r: Where the recording is and what it holds; --passcode prints the code
 - `esteem work meetings recording set` w: Record where your own copy of a recording lives
 - `esteem work meetings links list` r: The calls attached to a project, a lead or a company that you can read
-- `esteem work meetings links add` w: Attach a call to its work: one of --project, --lead, --company
+- `esteem work meetings links create` w: Attach a call to its work: one of --project, --lead, --company
 - `esteem work meetings links delete` w: Detach one, by the `mlk_` id `links list` prints
 - `esteem work meetings shares list` r: Who a call has been given to
 - `esteem work meetings shares add` w: Give a call to the team or to named people; --range cuts a stretch out
-- `esteem work meetings shares delete` w: Take a share back, by the `msh_` id `shares list` prints
+- `esteem work meetings shares remove` w: Take a share back, by the `msh_` id `shares list` prints
 - `esteem work meetings connection status` r: Is the sync healthy, and how much has it fetched? Exits 1 when broken
 - `esteem work meetings connection connect` w: Connect a provider account; the secret comes from the environment. [admin]
 - `esteem work meetings connection disconnect` w: Stop syncing, keeping the archive. [admin]
@@ -97,7 +97,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work members lead set` w: Make a person the lead; they join the project, the former lead stays on it
 - `esteem work members lead clear` w: Leave the project without a lead; the former lead stays on it
 - `esteem work files list` r: The project's files by path
-- `esteem work files add` w disk: Upload a file; the same path again is its next version
+- `esteem work files upload` w disk: Upload a file; the same path again is its next version
 - `esteem work files versions` r: A file's versions, newest first: the last ten
 - `esteem work files delete` w: Move a file to the trash, for 30 days
 - `esteem work files trash list` r: The files in the trash, newest gone first
@@ -110,9 +110,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work files confirm` w: Without a disk: confirm the bytes sent to an upload link
 - `esteem work files archive` r: Without a disk: a signed link to all the live files as one tar, up to 1 GiB
 - `esteem work links list` r: The project's links, oldest first
-- `esteem work links add` w: Add a link; the same address again replaces its label
+- `esteem work links create` w: Add a link; the same address again replaces its label
 - `esteem work links delete` w: Delete a link, for good
-- `esteem work budget show` r: Hours by role: sold, planned, spent, left, overrun
+- `esteem work budget get` r: Hours by role: sold, planned, spent, left, overrun
 - `esteem work budget set` w: Type the hours by role by hand, or --clear them: --role RS-03=40h
 - `esteem work budget estimates list` r: The project's estimates: the source first
 - `esteem work budget estimates link` w: Link an approved estimate; the first link is the source
@@ -133,9 +133,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work views create` w: Save a view: a state file, the list flags written over it, or both
 - `esteem work views update` w: Change a view: only what you pass; list flags edit its state
 - `esteem work views delete` w: Delete a view, for good
-- `esteem work views show` r: Open a view: its screen's list with the fields of its state
-- `esteem work views default` w: Your own default view of a context; --team makes it everyone's
-- `esteem work sidebar show` r: What your sidebar shows, how it groups and sorts
+- `esteem work views run` r: Open a view: its screen's list with the fields of its state
+- `esteem work views set-default` w: Your own default view of a context; --team makes it everyone's
+- `esteem work sidebar get` r: What your sidebar shows, how it groups and sorts
 - `esteem work sidebar set` w: Change what it shows (--show, --status), its grouping and sorting
 - `esteem work sidebar order` w: Your own order: the projects first to last (shown with --sort manual)
 - `esteem work sidebar favorite` w: Put a project into your favourites, the block on top
@@ -151,7 +151,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work settings statuses list` r: Every status, in order
 - `esteem work settings statuses create` w: Add a status at the end; --default makes it its category's default
 - `esteem work settings statuses rename` w: Rename a status
-- `esteem work settings statuses default` w: Make a status the default of its category
+- `esteem work settings statuses set-default` w: Make a status the default of its category
 - `esteem work settings statuses color` w: Give a status a colour of its own, or --clear it back to its category's
 - `esteem work settings statuses reorder` w: Set the order: every status id, first to last
 - `esteem work settings statuses delete` w: Delete a status for good; its tasks move to the category's default

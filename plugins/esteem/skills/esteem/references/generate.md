@@ -1,6 +1,6 @@
 # Generating: the spend gate, where to read on, voice, music, a PDF, predict, Figma, a recipe
 
-Station (Esteem's generation, from Enchime): a generation runs from the person's machine under a lease of their
+Station (Esteem's generation): a generation runs from the person's machine under a lease of their
 project's limits. The prompt and the pictures never reach the server; it sees the ask and the vendor's usage.
 
 ## The spend gate (read before any paid command)
@@ -60,7 +60,7 @@ changes.
 
 ```toml
 [gate]
-paid = "a seedance or kling clip is paid once its task exists, even on Ctrl-C or a timeout: never kill a running video command; give its Bash call a 10-minute timeout (clips take 1-3 min); after an interruption `esteem station jobs --yes` fetches the clip, writes it where it was asked and settles it; never generate it again instead"
+paid = "a seedance or kling clip is paid once its task exists, even on Ctrl-C or a timeout: never kill a running video command; give its Bash call a 10-minute timeout (clips take 1-3 min); after an interruption `esteem station jobs collect --yes` fetches the clip, writes it where it was asked and settles it; never generate it again instead"
 unsent = "a settle that did not reach the server is kept and sent by the next command for the same API: never run a generation again to settle one"
 faces = "never send a photo of a real person (a founder, a client, a staff photo) to seedance: it refuses; animate it with omni, or recast the person in seedream from text and animate that"
 refusal = "an input refusal (`InputImageSensitiveContentDetected.PrivacyInformation`: a real person in an image sent to seedance; `InputTextSensitiveContentDetected`) is free and never helped by a retry: recast the person with seedream from text, or use omni; output moderation (`Output...SensitiveContentDetected`) fails at $0: change the subject or try `sound=false`, never re-run it as is"
@@ -90,7 +90,7 @@ cost = "`--estimate` on the run's own line (`esteem station run <model> \"<promp
 models = "`esteem station models [image|video|speech|sound|music|transcription|audio]`: what may run, its provider, whose key your run uses and its price"
 history = "`esteem station jobs`: what this machine generated (time, model, cost, prompt, files), the clips still rendering first; `esteem station jobs <id>` one generation whole; plain `esteem history` is another thing, the versions of a record"
 output = "saved paths go to stdout, progress and the cost to stderr; `--json` for one object"
-figma = "a made picture goes into a Figma file through a build: an .fx `image k \"file.png\"` or `svg k \"file.svg\"` line and `esteem station figma canvas build`; a picture of the file edited by a model: export it (`esteem station figma canvas shot`), run the model on it, place the result the same way"
+figma = "a made picture goes into a Figma file through a build: an .fx `image k \"file.png\"` or `svg k \"file.svg\"` line and `esteem station figma canvas build --yes`; a picture of the file edited by a model: export it (`esteem station figma canvas shot`), run the model on it, place the result the same way"
 recipe = "`esteem station skills run <skill>/<recipe> --set key=value -o <dir> --project <#handle> --yes`: a skill's recipe run on this machine; it prints the estimate of its paid steps first and takes a lease a step; `--max-cost <USD>` holds the whole run's estimate"
 
 [voice]  # each is a lease as an image's: a project, `--yes`, a line of `esteem station jobs`; the file and the text go to the vendor only
@@ -128,10 +128,11 @@ never = "never claim clicks, conversions, CTR, recall or sales, a reading order,
 [results]
 save = "save into the caller's project where it belongs (`assets/`, `public/img/...`, or the path the user names) with `-o`; never the repo root by default, never a production host"
 look = "look at every image before reporting it (the Read tool shows images); say what is wrong (text, fingers, a changed face)"
-remote = "if the user cannot reach this machine's files, hand them over the way the setup does, or put them in the project (`esteem work files add <#handle> <file> --to <path> --yes`); locally `--open`"
+remote = "if the user cannot reach this machine's files, hand them over the way the setup does, or put them in the project (`esteem work files upload <file> --project <#handle> --to <path> --yes`); locally `--open`"
 report = "report the model, the real cost from stderr, the path and the request's total"
 
 [exit]
+table = "the CLI's one table, every command (`esteem --help`); the station commands use 1-6 of it; a failure is one `error: ...` line on stderr, `--json` too, stdout empty"
 e1 = "1: a local file or directory problem: fix the path"
 e2 = "2: the model does not take a field, a name matches nothing, or a `phase=final` clip has no `first-frame=` and no `job=`: the message says what it takes"
 e3 = "3: the server or the vendor failed: read the vendor's words; a moderation refusal is not retried as is"

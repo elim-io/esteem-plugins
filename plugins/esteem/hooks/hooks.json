@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v esteem >/dev/null 2>&1 && esteem retro hook || true",
+            "command": "command -v esteem >/dev/null 2>&1 && esteem feedback retro hook || true",
             "timeout": 10
           }
         ]

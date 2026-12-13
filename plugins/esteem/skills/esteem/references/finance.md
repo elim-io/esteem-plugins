@@ -27,7 +27,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance obligations update` w: Change one obligation: its fields, or its lines with --replace-lines
 - `esteem finance obligations duplicate` w: Copy an obligation into a fresh unpaid one
 - `esteem finance obligations refund set` w: Set a refund obligation against the obligation it refunds
-- `esteem finance obligations refund remove` w: Take a refund off the obligation it was set against
+- `esteem finance obligations refund clear` w: Take a refund off the obligation it was set against
 - `esteem finance obligations delete` w: Move an obligation to the trash; a matched one needs --unlink-matches
 - `esteem finance obligations trash list` r: The deleted obligations; the filters of `list` narrow them
 - `esteem finance obligations trash restore` w: Bring a deleted obligation back (its matches do not come back)
@@ -38,9 +38,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance matching add` w: Match one obligation line to a transaction, in part or whole
 - `esteem finance matching remove` w: Drop one match, by --line or --match id
 - `esteem finance matching clear` w: Clear all of a transaction's matches
-- `esteem finance cashflow show` r: Money by week, month, quarter or year, grouped any way; plan and fact
-- `esteem finance cashflow drill` r: The obligations behind one cell of `show`
-- `esteem finance cashflow filters` r: The values each filter of `show` can take in the data you see
+- `esteem finance cashflow get` r: Money by week, month, quarter or year, grouped any way; plan and fact
+- `esteem finance cashflow drill` r: The obligations behind one cell of `get`
+- `esteem finance cashflow filters` r: The values each filter of `get` can take in the data you see
 - `esteem finance cashflow views list` r: List saved views
 - `esteem finance cashflow views create` w: Create a saved view
 - `esteem finance cashflow views update` w: Update a saved view
@@ -97,5 +97,5 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance currencies backfill` w: Fill in the rates of a range of dates [finance admin]
 - `esteem finance currencies enable` w: Enable a currency [finance admin]
 - `esteem finance currencies disable` w: Disable a currency [finance admin]
-- `esteem finance currencies set-base` w: Set the base currency [finance admin]
+- `esteem finance currencies set-default` w: Set the base currency, the default of every report [finance admin]
 - `esteem finance currencies set-rate` w: Set a rate by hand for one day [finance admin]

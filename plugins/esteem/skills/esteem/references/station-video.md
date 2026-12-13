@@ -18,7 +18,7 @@ first, draft before final, never roll again to see what happens.
   hours on this machine. `--yes` alone does not pass it and nothing is ever asked on a terminal: it runs only with a
   `--max-cost <USD>` that covers it. The refusal names the cheaper command and the covering figure; tell the person
   the price and the cheaper route, and add that `--max-cost` only once they agreed to that price.
-- A command stopped while the vendor renders (Ctrl-C, a timeout, a lost connection) has spent: `esteem station jobs --yes`
+- A command stopped while the vendor renders (Ctrl-C, a timeout, a lost connection) has spent: `esteem station jobs collect --yes`
   collects each such clip, writes it where it was asked and settles it at the task's own usage. Never run the clip
   again instead: a clip that is still rendering is paid either way.
 
@@ -68,7 +68,7 @@ status = "as of 2026-11-07 none of this was run on our account: A's lip-sync was
 file = "`-o shot1.mp4` (default <generation>.mp4 here)"
 last = "every seedance clip writes `<out>.last.jpg`, its last frame: `first-frame=shot1.last.jpg` starts the next shot where this one ends"
 sidecar = "`<out>.json` beside the clip: model, prompt, seed, lane, the inputs and their SHA-256, the lease, parent, cost"
-time = "a clip takes 1-3 minutes: the 10-minute timeout and `esteem station jobs --yes` are in the spend gate (`references/generate.md` [gate] paid)"
+time = "a clip takes 1-3 minutes: the 10-minute timeout and `esteem station jobs collect --yes` are in the spend gate (`references/generate.md` [gate] paid)"
 
 [people]
 faces = "seedance refuses an image of a real person (free, exit 3): only this machine's own seedream text-only pictures, seedance clips and last frames of 30 days pass; recast in seedream from text (`esteem station run seedream \"...\" --project <#handle> --yes`, unedited) or use omni, never retry (`references/generate.md` [gate] refusal)"
@@ -77,7 +77,7 @@ speech = "short English line, one speaker: native audio; another language or an 
 [never]
 screens = "a readable app screen, a logo or on-screen text from the model: no; a flat green screen or empty space, the real asset added in the edit"
 rerun = "a final re-run unchanged: no; find what failed (frame, prompt, action), check the fix with a draft, then one final (asked)"
-rendering = "a clip that is still rendering is never run again: `esteem station jobs --yes` brings it"
+rendering = "a clip that is still rendering is never run again: `esteem station jobs collect --yes` brings it"
 post = "no cuts, captions or joins here: the clips go to `elide`, the montage CLI (`esteem upgrade elide`)"
 ```
 
@@ -87,6 +87,6 @@ What each takes: `esteem <command> --schema`. A model's inputs (`name=value`) ar
 <model>`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
-- `esteem station run`: `--estimate`, `--dry-run`, `--from`, `--column`, `--concurrency`, `--no-wait`, `--out` (`-o`), `--open`, `--project`, `--approval`, `--json`, `--yes` (`-y`), `--max-cost`
-- `esteem station jobs`: `--yes` (`-y`), `--json`, `--dry-run`
+- `esteem station run`: `--estimate`, `--dry-run`, `--from`, `--column`, `--concurrency`, `--no-wait`, `--output` (`-o`), `--open`, `--project`, `--approval`, `--json`, `--yes`, `--max-cost`
+- `esteem station jobs`: `--limit` (`-n`), `--json`
 <!-- /flags -->

@@ -20,7 +20,7 @@ Video models: `references/station-video.md` [flags] model; speech, sound, music 
 ```toml
 [source]  # the image models: what each does well
 review = "Abdugafur's review of every frame of the 2026-10-14 comparison: 12 tasks and the elim.io hero, each on five models"
-frames = "the frames and the comparison's README: ELIM's archive of enchime-platform, `research/model-comparison/`"
+frames = "the frames and the comparison's README: ELIM's archive of the old platform repository, `research/model-comparison/`"
 rank = "this review outranks the metrics and my own notes in the comparison's README: where they disagree, this file is right"
 lang = "his verdicts below are an English translation of the Russian original (translated 2026-10-22)"
 
@@ -206,6 +206,6 @@ note = "Abdugafur did not review this task separately; from the portrait and the
 What each takes: `esteem <command> --schema`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
-- `esteem station models`: `--limit`, `--json`
+- `esteem station models`: `--limit` (`-n`), `--json`
 - `esteem station usage`: `--month`, `--by`, `--json`
 <!-- /flags -->

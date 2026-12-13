@@ -22,16 +22,16 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals leads tasks delete` w: Delete a reminder
 - `esteem deals leads tasks mine` r: Every reminder assigned to YOU, across leads — the "what is due" slice
 - `esteem deals leads contacts list` r: List the people on one lead (primary first)
-- `esteem deals leads contacts attach` w: Put an existing contact on a lead
-- `esteem deals leads contacts detach` w: Take a contact off a lead (the person survives — they may be on other deals)
-- `esteem deals leads contacts set-primary` w: Make one of a lead's contacts its primary — the one the deal's quick fields show
+- `esteem deals leads contacts link` w: Put an existing contact on a lead
+- `esteem deals leads contacts unlink` w: Take a contact off a lead (the person survives — they may be on other deals)
+- `esteem deals leads contacts set-default` w: Make one of a lead's contacts its primary — the one the deal's quick fields show
 - `esteem deals leads files list` r: The files attached to a lead
 - `esteem deals leads files get` r: Download one file to disk
-- `esteem deals leads files add` w disk: Attach a local file to a lead (10 MB at most)
+- `esteem deals leads files upload` w disk: Attach a local file to a lead (10 MB at most)
 - `esteem deals leads files delete` w: Delete a file: the row and the stored file
 - `esteem deals contacts list` r: The people behind the deals, with a search
 - `esteem deals contacts get` r: One person with every lead they are on
-- `esteem deals contacts create` w: Add a person; `leads contacts attach` puts them on a lead
+- `esteem deals contacts create` w: Add a person; `leads contacts link` puts them on a lead
 - `esteem deals contacts update` w: Change a person's fields; "" clears one (not --name)
 - `esteem deals contacts purge` w: Remove a person for good; refused while they are on a lead
 - `esteem deals contacts merge` w: Fold a duplicate person into another; their lead links move first
@@ -111,14 +111,14 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents close` w: Close a partly paid invoice at the paid amount
 - `esteem deals documents delete` w: Delete a draft for good (its number goes back when it was the last)
 - `esteem deals documents sections list` r: A document's sections in their order: id, kind, on, title (--json: each whole)
-- `esteem deals documents sections add` w: Add a section of a kind: title, parties, text, rows, totals and more
+- `esteem deals documents sections create` w: Add a section of a kind: title, parties, text, rows, totals and more
 - `esteem deals documents sections set` w disk: Change a section whole from a file of its JSON; its id names it
 - `esteem deals documents sections move` w: Move a section after another (--after unset = first)
 - `esteem deals documents sections delete` w: Remove a section
 - `esteem deals documents print` r disk: The document's PDF as the server lays it out; --svg its pages
 - `esteem deals documents files list` r: The document's files: id, name, size, when
 - `esteem deals documents files get` r: One file by id or name: its link for 15 minutes, or the file into --out
-- `esteem deals documents files add` w disk: Attach a file (the signed scan) to a document
+- `esteem deals documents files upload` w disk: Attach a file (the signed scan) to a document
 - `esteem deals documents files delete` w: Remove a file from the document
 - `esteem deals documents share` w: The public link (--open, --close), or share with an address
 - `esteem deals catalog resources list` r: The catalog's resources (roles) with their rates
@@ -152,7 +152,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals catalog services trash restore` w: Bring a deleted service, group or template back
 - `esteem deals catalog services trash purge` w: Remove a deleted service, group or template for good
 - `esteem deals catalog tracks list` r: The tracks in order, with their key and how many services are on each
-- `esteem deals catalog tracks add` w: Add a track
+- `esteem deals catalog tracks create` w: Add a track
 - `esteem deals catalog tracks rename` w: Rename a track (its key stays)
 - `esteem deals catalog tracks color` w: Change a track's colour (one of the calendar's twelve)
 - `esteem deals catalog tracks delete` w: Delete a track, moving its services to another first
@@ -173,14 +173,14 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals settings reasons delete` w: Delete a value: its leads move to --move-to, or lose the value without it
 - `esteem deals settings reasons reorder` w: Set the order of every value in one call
 - `esteem deals settings fields list` r: The custom fields in order, then which built-in fields the card hides
-- `esteem deals settings fields add` w: Add a custom field of a type (text | number | date)
+- `esteem deals settings fields create` w: Add a custom field of a type (text | number | date)
 - `esteem deals settings fields rename` w: Rename a custom field
-- `esteem deals settings fields remove` w: Remove a custom field and every lead's value of it
+- `esteem deals settings fields delete` w: Remove a custom field and every lead's value of it
 - `esteem deals settings fields reorder` w: Put the given custom fields first, in this order; the rest follow as they were
-- `esteem deals settings fields show` w: Show built-in fields on the lead card again
+- `esteem deals settings fields unhide` w: Show built-in fields on the lead card again
 - `esteem deals settings fields hide` w: Hide built-in card fields from the lead card
 - `esteem deals settings industries list` r: The list, in order
-- `esteem deals settings industries add` w: Add an option at the end of a list
+- `esteem deals settings industries create` w: Add an option at the end of a list
 - `esteem deals settings industries rename` w: Rename an option [admin]
 - `esteem deals settings industries delete` w: Delete an option; its companies move to --move-to or lose the field [admin]
 - `esteem deals settings industries reorder` w: Set the order: every option of the list exactly once [admin]
@@ -193,8 +193,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals settings doc-templates draw` r machine: A template drawn as SVG pages on a sample, a document or an estimate
 - `esteem deals settings doc-templates rename` w: Change a template's name only
 - `esteem deals settings doc-templates duplicate` w: A copy of a template (never the default; no --name = «<name> (копия)»)
-- `esteem deals settings doc-templates default` w: Make a template its type's default
-- `esteem deals settings doc-templates archive` w: Hide a template from the pickers; `list --archived` shows it
+- `esteem deals settings doc-templates set-default` w: Make a template its type's default
+- `esteem deals settings doc-templates archive` w: Hide a template from the pickers; `list --include-archived` shows it
 - `esteem deals settings doc-templates unarchive` w: Bring an archived template back
 - `esteem deals settings doc-templates delete` w: Remove a template (a type's default stays: make another the default first)
 - `esteem deals settings doc-design get` r: The organisation's design: its overrides of the built-in look (unset = built in)
