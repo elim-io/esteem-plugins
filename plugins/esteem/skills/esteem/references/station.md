@@ -7,6 +7,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem station jobs collect` w machine: Collect the clips left rendering at a vendor (a stopped run, `run --no-wait`) into their files and s...
 - `esteem station jobs review` w: Put a generation up for review, approve or reject it, or comment on it (at a moment of a clip)
 - `esteem station jobs reviews` r: The generations put up for review that you see, newest first, with their comments
+- `esteem station jobs cut` w machine: Put a cut up for review (elide's `preview --review`): the file stays here, the server names it by it...
 - `esteem station usage` r: A month of Station's spend through your sight, by model, project, person or day
 - `esteem station skills list` r: The skills you see: whose, their version, the version here
 - `esteem station skills get` r: One file of a skill: `<skill>` (its SKILL.md) or `<skill>/<path>`
