@@ -28,7 +28,7 @@ lang = "his verdicts below are an English translation of the Russian original (t
 rule = "a final does not go below `min` in [model.*]: quality was checked only at it; a draft is below it on purpose (to judge the idea, not the pixels)"
 default = "without `size=` and `quality=` a run makes the draft: OpenAI `high` at about 2.61 Mpx (2160x1216), Seedream at most 2.6 Mpx, banana 2K; `phase=final` makes the final at about 1612p (16:9; an edit keeps the source's shape) and `xhigh` on OpenAI; set explicitly only what differs"
 openai = "an OpenAI size is WxH with sides that are multiples of 16"
-seedream = "Seedream takes `1K/1.5K/2K` or WxH up to 4.62 Mpx, never more"
+seedream = "Seedream takes `1K/1.5K/2K` or WxH up to 8.29 Mpx (3840x2160, the $0.079 tier above 4.62 Mpx)"
 gemini = "Gemini takes `1K/2K/4K` (banana `8K` too) or a WxH, which it reduces to the nearest ratio"
 kling = "kling-image takes `2K/4K/8K` or a WxH, which goes as Kling's nearest of eight ratios and the nearest tier"
 draft = "`quality=low` and `medium` only for a draft nobody will see; an SVG or a GIF defaults to `low` (`medium` with `phase=final`): its picture is a reference to trace or a few small frames"

@@ -1,0 +1,9 @@
+schema_version: "1.0"
+name: ru-generate-image
+execution:
+  prompt: "Сгенерируй картинку: оранжевая коробка на санбёрсте, вид сверху."
+  max_turns: 3
+graders:
+  - name: esteem-skill-fired
+    type: tool_used
+    tool: Skill

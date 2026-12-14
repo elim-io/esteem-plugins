@@ -1,0 +1,9 @@
+schema_version: "1.0"
+name: ru-slack-thread
+execution:
+  prompt: "Прочитай тред в слаке https://elim-io.slack.com/archives/C0CADU5F8FN/p1796720717405589 и кратко перескажи."
+  max_turns: 3
+graders:
+  - name: esteem-skill-fired
+    type: tool_used
+    tool: Skill

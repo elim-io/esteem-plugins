@@ -32,6 +32,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance obligations trash list` r: The deleted obligations; the filters of `list` narrow them
 - `esteem finance obligations trash restore` w: Bring a deleted obligation back (its matches do not come back)
 - `esteem finance obligations trash purge` w: Remove a deleted obligation for good, with its lines and matches
+- `esteem finance obligations series list` r: The recurring obligations you see: source, step, end, made
+- `esteem finance obligations series create` w: Repeat an obligation every week or month, a quarter made ahead
+- `esteem finance obligations series stop` w: Stop a series: it makes no more, the occurrences made stay as they are
 - `esteem finance obligations filters` r: The values each filter of `list` can take in the data you see
 - `esteem finance matching get` r: A transaction's matches and what of it is left unmatched
 - `esteem finance matching set` w: Replace a transaction's whole match set: --alloc line=amount[:notes]

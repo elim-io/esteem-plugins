@@ -18,6 +18,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem station brands delete` w: Delete a brand (its project, folder, kit and fonts stay)
 - `esteem station fonts list` r: The library you see: each family, its files, tags, licence, who sees it
 - `esteem station fonts share` w: Who sees a family: `--public` everyone, `--private` the people named
+- `esteem station fonts delete` w: Delete a family and its files from the library, for good
 - `esteem station settings keys list` r: The keys you see
 - `esteem station settings keys set` w: Set a vendor's key, read from stdin: `esteem station settings keys set openai --yes < key.txt`
 - `esteem station settings keys delete` w: Delete a key (`pky_`)

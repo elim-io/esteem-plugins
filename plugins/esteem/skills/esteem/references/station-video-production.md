@@ -78,6 +78,8 @@ short = "shots of 4-8 s, never a take over 10 s: a long take is paid in full whe
 takes = "three takes of a shot at most; before a 2nd or 3rd change the still or the prompt, never re-roll the same text; the 4th of the same request stops"
 job = "`job=<generation>` and the final are new takes: a 720p final will move differently from its draft; say so; only `esteem station run seedance job=<draft> phase=promote` keeps the draft's take, at 1080p ($0.569/s), and only when the person needs 1080p"
 seed = "no seed reproduces a take (Seedance 2.5 ignores it)"
+invented_face = "a seedream still of an invented person as seedance's first-frame passes the input check and keeps the face through the take (2026-12-14, 480p 5 s, $0.54): cast in seedream from text, never from a real person's photo"
+ledger = "November 2026's ledger (ELIM-1906): seedance ran 142 drafts at 480p (785 s, $85) for 14 finals (67 s, $25), ten drafts a final; one person 76 takes for 12 finals, another 75 for 54: the plan's drafts x2.5 is the floor, so quote the every-take total as the likely one and stop at the third draft of a shot to change the still or the prompt"
 people = "people only from our own seedream text-only casting: seedance refuses real photos free (never retry); the same cast still as `ref=` in every shot keeps the face (a shot that has a `still` sends no `refs`: the still stands for them)"
 screens = "an app screen is never generated: model = \"none\" for the real screen recording, or a flat green phone screen in the shot for the edit to fill"
 text = "no text, logos or subtitles from the model: \"no subtitles, no logo, no text\" in every prompt; elide puts them on"
@@ -175,6 +177,13 @@ series = "one model for the whole series (seedance throughout, or omni throughou
 changed = "the prompt or the still differs from the last take of this shot, unless the person asked for a variant"
 timeline = "a timed prompt: whole seconds, continuous, ends at the clip's length"
 ```
+
+## A generated clip in a paid ad (the platforms' rules, read 2026-12-14)
+
+- Meta: labels an ad "AI info" by itself, its own tools' and since 2026-06-01 third-party AI detected by industry signals (C2PA); nothing to tick, except a social-issue, election or political ad, which must disclose photorealistic AI people, events or voices.
+- TikTok: a non-Spark ad whose media is AI-made or shows a subject doing or saying what they did not needs "This ad contains AI-generated content" on, in Ads Manager, on every copy of a campaign (a duplicate resets it); undisclosed ads are rejected. Light, colour, background removal need none.
+- YouTube / Google Ads: the AI asset label in Google Ads for a brand campaign (an on-ad label in the EU, India, New York, California, South Korea, Vietnam); "Altered or synthetic content" only for election ads; the uploaded video takes YouTube's "AI use" setting when it looks real.
+- Never crop a vendor's or a platform's AI mark out of a clip meant for an ad: say which of these the person's channel needs.
 
 ## Flags
 

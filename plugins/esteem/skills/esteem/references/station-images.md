@@ -35,7 +35,7 @@ sunburst = "draft $0.060; `phase=final` $0.166; `count=4` drafts $0.24; `quality
 flare = "the same prices as sunburst"
 svg = "`format=svg` (1024x1024 `low` by default) $0.034: the reference picture $0.025 plus the author model that writes the SVG $0.009; billed about $0.033"
 gif = "`format=gif` (8 frames of 512x512 `low` by default) holds $0.025, billed about $0.017; 2 to 8 frames cost the same, 9 hold $0.044"
-seedream = "draft (`size=1K` or `1.5K`, or pixels of at most 2.6 Mpx: 1152x2048 for 9:16, 2048x1152 for 16:9) $0.020; 1216x2160 or 2560x1440 is already a final; `phase=final`, and `size=2K` too (4.62 Mpx) $0.035; each reference of an edit $0.008 more"
+seedream = "draft (`size=1K` or `1.5K`, or pixels of at most 2.6 Mpx: 1152x2048 for 9:16, 2048x1152 for 16:9) $0.020; 1216x2160 or 2560x1440 is already a final; `phase=final`, and `size=2K` too (4.62 Mpx) $0.035; up to 8.29 Mpx (`size=3840x2160`, 4K) $0.079 only when asked; each reference of an edit $0.008 more"
 banana = "banana (Nano Banana 3): 1K $0.034; draft and `phase=final` (2K) $0.050-0.058; 4K $0.113; `size=8K` $0.34 (plus 10-25% thinking tokens); banana-2.1 the same up to 4K"
 banana_pro = "2K $0.134"
 kling_image = "kling-image: draft 2K $0.063 (16:9 came out 2720x1536), `phase=final` 4K $0.094 (5440x3072), `size=8K` $0.157; each reference of an edit $0.003 once a call, whatever `count=`; PNG only; checked live 2026-11-23 (bills equal to these)"
@@ -46,6 +46,7 @@ max = "`quality=max` and 4K only for a final someone will look at full size; sev
 choice = "read `references/station-models.md` before any non-trivial job; choose between seedream, sunburst and banana; banana-pro and flare lost almost everywhere: only when the user names them; flare never with people; kling-image (Kling Image 4.0) is not in that review: only when the user names it or asks for 8K, and only where `esteem station models image` shows a key for it (it needs a Kling key); banana is Nano Banana 3 since 2026-12-09 (Abdugafur: better than the 2.1 of that review; `banana-3` is its old name)"
 default = "the model is always named; nothing else said: sunburst to generate, seedream to edit (sunburst with `mask=` or marks)"
 unsure = "unsure between two: run both drafts (seedream $0.020, sunburst $0.06) and show both"
+same_person = "one person in a new scene from a `ref=` portrait (rerun 2026-12-14, ELIM-1906, one invented face, café, three-quarter view): sunburst kept the face closest (bone structure, freckles, hair), banana close with the clothes drifting, seedream the same type but a smaller, less certain face; for a likeness that matters: sunburst first, banana second; a draft of each when it decides the job"
 
 [task]  # first / second / do not use
 photo_edit = "edit a real photo, especially with people (extend the frame, upscale, new background): seedream; sunburst (no faces in focus); not flare, banana, banana-pro"

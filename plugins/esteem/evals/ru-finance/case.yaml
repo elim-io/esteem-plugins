@@ -1,0 +1,9 @@
+schema_version: "1.0"
+name: ru-finance
+execution:
+  prompt: "Сколько денег пришло на счета в ноябре и какой свободный остаток?"
+  max_turns: 3
+graders:
+  - name: esteem-skill-fired
+    type: tool_used
+    tool: Skill

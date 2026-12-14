@@ -1,0 +1,9 @@
+schema_version: "1.0"
+name: ru-call
+execution:
+  prompt: "О чём договорились на вчерашнем созвоне с клиентом по проекту carton?"
+  max_turns: 3
+graders:
+  - name: esteem-skill-fired
+    type: tool_used
+    tool: Skill

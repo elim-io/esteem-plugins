@@ -1,0 +1,9 @@
+schema_version: "1.0"
+name: ru-slack-post
+execution:
+  prompt: "Напиши в слак в канал esteem-feedback, что фикс выкатили."
+  max_turns: 3
+graders:
+  - name: esteem-skill-fired
+    type: tool_used
+    tool: Skill
