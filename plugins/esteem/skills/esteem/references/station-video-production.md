@@ -66,7 +66,7 @@ work?") is one draft without it.
 
 ```toml
 [shots]
-file = "shots.toml in the ad's folder: `id` (the ad), `brief`, `aspect`, `seconds`, then `[[shot]]` with id, beat, seconds, model (seedance, omni, kling, kling-flash, or none for a screen recording or an end card), prompt, still, refs, line, sound, takes_max = 3, status; paths start at the file, its comments and order are kept"
+file = "shots.toml in the ad's folder: `id` (the ad), `brief`, `aspect`, `seconds`, then `[[shot]]` with id, beat, seconds, model (seedance, omni, kling, kling-flash, a Runware one: minimax-h3, minimax-h3-lite, happywan, magi-2, or none for a screen recording or an end card), prompt, still, refs, line, sound, takes_max = 3, status; paths start at the file, its comments and order are kept"
 estimate = "`esteem station skills run <ad-dir>/shots.toml` (no `step`) prices stills, a draft and a final per shot: one take each, the plan (drafts x2.5, finals x1.5) and every take allowed, at this machine's prices with no sign-in; it says that a take above $1 (most finals) needs its `--max-cost`; show the plan's total and the every-take total"
 status = "`esteem station skills run <ad-dir>/shots.toml --set step=status`: drafts and finals per shot of takes_max, spent, left of the plan; report it after each step"
 run = "`--set step=draft|final --set shot=<id>` makes one take through `esteem station run <model>` with `shot=<id>`, so every stop applies; the clip goes to `takes/<id>-<lane>-<n>.mp4` and the take (generation, cost, file) below its shot; a final refuses until the shot is approved and a shot at takes_max refuses another (exit 6), and no flag overrides either: never approve a shot or raise its `takes_max` for the person"
