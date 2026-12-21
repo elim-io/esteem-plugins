@@ -66,7 +66,7 @@ work?") is one draft without it.
 
 ```toml
 [shots]
-file = "shots.toml in the ad's folder: `id` (the ad), `brief`, `aspect`, `seconds`, then `[[shot]]` with id, beat, seconds, model (seedance-2-6, whose drafts run on seedance-2-6-flash; seedance, omni, kling, kling-flash, a Runware one: minimax-h3, minimax-h3-lite, happywan, magi-2, or none for a screen recording or an end card), prompt, still, refs, line, sound, takes_max = 3, status; paths start at the file, its comments and order are kept"
+file = "shots.toml in the ad's folder: `id` (the ad), `brief`, `aspect`, `seconds`, then `[[shot]]` with id, beat, seconds, model (seedance-2-6, whose drafts run on seedance-2-5-flash; seedance, omni, kling, kling-flash, a Runware one: minimax-h3, minimax-h3-lite, happywan, magi-2, or none for a screen recording or an end card), prompt, still, refs, line, sound, takes_max = 3, status; paths start at the file, its comments and order are kept"
 estimate = "`esteem station skills run <ad-dir>/shots.toml` (no `step`) prices stills, a draft and a final per shot: one take each, the plan (drafts x2.5, finals x1.5) and every take allowed, at this machine's prices with no sign-in; it says that a take above $1 (most finals) needs its `--max-cost`; show the plan's total and the every-take total"
 status = "`esteem station skills run <ad-dir>/shots.toml --set step=status`: drafts and finals per shot of takes_max, spent, left of the plan; report it after each step"
 run = "`--set step=draft|final --set shot=<id>` makes one take through `esteem station run <model>` with `shot=<id>`, so every stop applies; the clip goes to `takes/<id>-<lane>-<n>.mp4` and the take (generation, cost, file) below its shot; a final refuses until the shot is approved and a shot at takes_max refuses another (exit 6), and no flag overrides either: never approve a shot or raise its `takes_max` for the person"
@@ -89,19 +89,19 @@ final_fail = "a final that came out wrong is not re-run as is: find the cause, c
 resolution = "720p is the delivery size for social; 1080p or 4k only when the delivery needs it, by promote; a clip going to grading: `format=mov` (H.264 4:4:4, PCM; 1080p and 4k are 10-bit HEVC either way); omni above 720p is an upscale: never"
 
 [model]
-seedance26 = "drafts on `seedance-2-6-flash`, finals on `seedance-2-6`: animate an approved still, people cast in seedream, product physics, lip-sync with `audio=`"
+seedance26 = "drafts on `seedance-2-5-flash`, finals on `seedance-2-6`: animate an approved still, people cast in seedream, product physics, lip-sync with `audio=`"
 seedance = "2.5: only when a draft's exact take must become 1080p or 4k (promote); animate an approved still, people cast in seedream, product physics, lip-sync with `audio=`"
 omni = "a brief-heavy or stylised shot with no real-looking people, quick probes (360p $0.023/s); weak hands"
 kling = "only where `esteem station models video` shows a Runware key (Kling runs through Runware since 2026-12-14): 4k for less a second than seedance's ($0.549 against $0.914; omni's 4k is an upscale), HDR at 1080p or 4k for grading (`hdr=true`, 10-bit HEVC HLG, the file as Kling made it: never re-encode it before the grade), the same hero across shots (`element=<folder>`: a front photo, 1-3 more angles, a description; the same folder in every shot), a storyboard's beats pinned inside one clip (`middle-frame=`, up to 8 between a first and a last frame), or a 720p take for less a second than seedance's ($0.157, kling-flash $0.094, against $0.231); edits and reference videos too (`video=`, `ref=<video>` on kling-flash; `references/station-video.md`); no lip-sync reference, no extension, no promote; untested against seedance and omni here: one draft of the shot first, never a whole series on it unproven"
 
 [price]  # the engine's prices of 2026-10-30; per second
-seedance26 = "draft on seedance-2-6-flash 720p $0.102/s (5 s $0.51, 8 s $0.82); final on seedance-2-6 720p $0.253/s (5 s $1.27, 8 s $2.03), 1080p $0.622/s (5 s $3.14), 4k $1.011/s (5 s $5.10)"
+seedance26 = "draft on seedance-2-5-flash 480p $0.070/s (5 s $0.35, 8 s $0.57); final on seedance-2-6 720p $0.253/s (5 s $1.27, 8 s $2.03), 1080p $0.622/s (5 s $3.14), 4k $1.011/s (5 s $5.10)"
 seedance = "draft 480p $0.107/s (5 s $0.54); final 720p $0.231/s (5 s $1.17, 8 s $1.86); promote 1080p $0.569/s (5 s $2.87), 4k $0.914/s (5 s $4.57)"
 omni = "draft 360p $0.023/s (4 s $0.12); 720p $0.070/s"
 kling = "kling-flash 720p $0.094/s (5 s $0.47); kling 720p $0.157/s (5 s $0.79), 1080p $0.235/s, 4k $0.549/s; HDR +$0.047/s at 1080p, +$0.078/s at 4k; a video in: the output's seconds plus the longer of input and output at $0.063/s (kling-flash) to $0.329/s (kling 4k)"
 stills = "seedream $0.020, sunburst draft $0.06, banana 1K $0.034"
 voice = "eleven-v4 about $0.01 a line; lyria $0.08 a song"
-scale = "drafts and finals are priced at the shot's own length; the template ad `esteem station skills run shots -o <ad-dir>` writes (5 shots, 28 s, 9:16) plans at about $11: the numbers come from pricing the shot list, never from this line"
+scale = "drafts and finals are priced at the shot's own length; the template ad `esteem station skills run shots -o <ad-dir>` writes (5 shots, 28 s, 9:16) plans at about $10: the numbers come from pricing the shot list, never from this line"
 
 [plan]  # the plan table, first lines of the reply, then stop
 form = "| step | count | each | total | per line (cast stills, first frames, drafts, finals, voice); then the expected total, the total with retakes, and the first step's price as the question: \"Start with the cast stills ($0.18)? (yes / change the plan / stop)\""

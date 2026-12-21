@@ -19,7 +19,7 @@ that way and to let the person decide every dear call.
 3. **`--yes` goes on every command that spends**: the CLI refuses without it and never asks on a terminal. It passes
    no stop. **Run without asking:** any image, a final too (images never ask: name the price in one line and run it;
    the CLI prints `draft, 1 x $0.0599 = $0.0599 (sunburst, high, 2160x1216)`); speech, a sound, music, a transcript
-   (cents); one video draft of at most $1 (seedance-2-6-flash 720p 5 s $0.51, omni 360p 4 s $0.12); a call the person already
+   (cents); one video draft of at most $1 (seedance-2-5-flash 480p 5 s $0.35, omni 360p 4 s $0.12); a call the person already
    approved at its price. Report the real cost after. Before the first paid call of a request, two things in one
    short message: the open questions of the brief, if any (which screen or frame, what exactly changes, what must
    stay, the size, how many variants), asked and waited for rather than guessed; and the planned total in the
@@ -48,14 +48,14 @@ The question (video only), as the first lines of the reply (the person's languag
 
 ```
 Cost check: shot 2 final, seedance-2-6 720p 9:16, 8 s = 8 x $0.253/s = about $2.03 (estimate; the real cost prints
-after). It buys one take; it may not be usable. Cheaper first: a 720p 5 s seedance-2-6-flash draft from the same frame, about $0.51.
+after). It buys one take; it may not be usable. Cheaper first: a 480p 5 s seedance-2-5-flash draft from the same frame, about $0.35.
 This request so far: $3.80. Run the final? (yes / draft first / stop)
 ```
 
 Price what was asked, or its nearest possible shape when it is impossible (4k -> seedance 1080p), next to the cheaper
 route. Unit math visible, what it buys, exactly one cheaper route with its price, the request's total (the costs the
 commands printed), a closed question. A "yes" covers exactly what was priced; anything larger asks again. Inside an
-approved plan say one line ("running shot 2 draft, about $0.51, plan line 4") and do not ask again until the plan
+approved plan say one line ("running shot 2 draft, about $0.35, plan line 4") and do not ask again until the plan
 changes.
 
 ```toml
@@ -98,7 +98,7 @@ recipe = "`esteem station skills run <skill>/<recipe> --set key=value -o <dir> -
 transcribe = "`esteem station run soniox memo.m4a --project <#handle> --yes > memo.txt` (wav mp3 m4a ogg flac opus, a video too; `-` reads stdin); `lang=en --json` for text, language, seconds, cost; no price question, it costs cents"
 stt = "`soniox` the usual one (Soniox, $0.10/h, the cheapest), `scribe-v2` for word times, `gpt-transcribe` up to 25 MB, `gemini-transcribe` up to 14 MB; the live ones are for dictation and cost more"
 say = "`esteem station run eleven-v4 \"Welcome to the tour\" -o welcome.mp3 --project <#handle> --yes` (voice Eldrin); `esteem station run eleven-v4-turbo @script.txt voice=Sarah -o vo.wav --project <#handle> --yes`; `gemini-tts` is WAV only; at most 100,000 characters a call on eleven-v4, 10,000 on the others; `esteem station run voices model=eleven-v4 --project <#handle>` lists voices (a lease settled at nothing: it names its project, no `--yes`)"
-talking = "a person talking to camera with a voiceover: the voice first; then say a lip-synced talking head is a seedance-2-6-flash draft with `audio=<the line>` (proven in English and Russian, Uzbek untested), and offer the voiceover over B-roll instead; a character who must keep one voice across shots: `references/station-video.md` [one_voice]"
+talking = "a person talking to camera with a voiceover: the voice first; then say a lip-synced talking head is a seedance-2-5-flash draft with `audio=<the line>` (proven in English and Russian, Uzbek untested), and offer the voiceover over B-roll instead; a character who must keep one voice across shots: `references/station-video.md` [one_voice]"
 tags = "eleven-v4 takes audio tags in the text: `[whispers]`, `[laughs]`, `[clears throat]`, `[dazed]`: they direct the delivery"
 timeline = "`esteem station run scribe-v2 line.mp3 timeline=true offset=3 --project <#handle> --yes`: the speech as timed lines, each 3 s later, for a video prompt (it costs cents)"
 sfx = "`esteem station run eleven-sound-v2 \"a door creaks open slowly\" seconds=3 -o door.mp3 --project <#handle> --yes`"
