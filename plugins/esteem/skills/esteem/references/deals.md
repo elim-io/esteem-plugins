@@ -105,7 +105,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents list` r: The registry, newest first; filters by company, type, status, estimate
 - `esteem deals documents get` r: One document by its number: its rows, payments, history, files
 - `esteem deals documents create` w: A new document, or a paper brought in with its number and status
-- `esteem deals documents update` w: Change a draft, or correct a paper brought in
+- `esteem deals documents import` w machine: Signed contracts with their papers from a TOML file, each whole or not
+- `esteem deals documents update` w: Change a draft (its pay term too), or correct a paper brought in
 - `esteem deals documents status` w: Move the status: draft, sent, signed, accepted, void
 - `esteem deals documents replace` w: A new draft in this one's place; this one goes void when it is signed
 - `esteem deals documents close` w: Close a partly paid invoice at the paid amount
@@ -200,4 +201,6 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals settings doc-design get` r: The organisation's design: its overrides of the built-in look (unset = built in)
 - `esteem deals settings doc-design set` w disk: Save the design whole from a file of its JSON
 - `esteem deals settings doc-design logo` w: The paper's logo: a PNG, JPEG or SVG file up to 1 MB uploaded, or --off for none
+- `esteem deals settings doc-number get` r: The number the next document takes, whichever entity it is of
+- `esteem deals settings doc-number set` w: Raise it, never lower it (Owner or Admin)
 - `esteem deals settings team` r: The members a lead may name as responsible: id, name, title

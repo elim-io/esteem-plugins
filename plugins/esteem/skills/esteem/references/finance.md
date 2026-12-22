@@ -24,7 +24,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance obligations list` r: The planned payments, with filters by counterparty, dates, status
 - `esteem finance obligations get` r: One obligation with its lines and what is paid of it
 - `esteem finance obligations create` w: Plan a payment: one or more --line
-- `esteem finance obligations update` w: Change one obligation: its fields, or its lines with --replace-lines
+- `esteem finance obligations update` w: Change one obligation; one a document holds: its planned dates alone
 - `esteem finance obligations duplicate` w: Copy an obligation into a fresh unpaid one
 - `esteem finance obligations refund set` w: Set a refund obligation against the obligation it refunds
 - `esteem finance obligations refund clear` w: Take a refund off the obligation it was set against
@@ -60,6 +60,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance counterparties ledger` r: One counterparty's money by period: what is planned and what was paid
 - `esteem finance counterparties types get` r: Read the counterparty-type config
 - `esteem finance counterparties types set` w disk: Replace the whole config from a TOML file
+- `esteem finance counterparties person get` r machine: The kind and which fields are filled; the values themselves into -o FILE
+- `esteem finance counterparties person set` w machine: The kind, and with --from the card whole
 - `esteem finance counterparties filters` r: The types present in the data you see, for the type filter of `list`
 - `esteem finance categories list` r: The categories, each with its group, direction and section
 - `esteem finance categories create` w: Add a category to a group
