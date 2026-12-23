@@ -52,8 +52,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem org members avatar clear` w: Take a member's photo off: they are shown by their initials. [owner, admin]
 - `esteem org settings get` r: The organisation's name, address and date format
 - `esteem org settings set` w: Set the date format. [owner, admin]
-- `esteem account profile get` r: Who you are here, your time zone and letters; --access what you may reach
-- `esteem account profile set` w: Set your time zone (--timezone) and the letters of unread notifications
+- `esteem account profile get` r: Who you are here, your time zone and notifications; --access what you may reach
+- `esteem account profile set` w: Set your time zone (--timezone) and how you are told of your notifications
 - `esteem account profile avatar set` w disk: Upload a picture as your photo: PNG, JPEG, WebP or GIF up to 5 MB
 - `esteem account profile avatar clear` w: Take your photo off: you are shown by your initials
 - `esteem account home` r: Your figures of a period: money, my tasks, estimates, my calls

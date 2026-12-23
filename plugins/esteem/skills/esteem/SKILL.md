@@ -67,6 +67,8 @@ them: read `references/files.md` first.
 `esteem work meetings get <mtg_>`, then `esteem work meetings transcript <mtg_> --range HH:MM-HH:MM`: an hour of
 transcript is about 20,000 tokens, so the whole one last.
 
+A project from an estimate, or tasks from a call: `references/recipes.md` first.
+
 ## Slack, Notion, Google and any connected service
 
 The person's own connections, through the server, in one grammar: `esteem dock find "<what to do>"` names the

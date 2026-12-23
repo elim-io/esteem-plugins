@@ -23,7 +23,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work tasks create` w: A task from a quick-add line: '#handle title tomorrow !2 +name'
 - `esteem work tasks update` w: Change a task: only the flags you pass; --clear empties
 - `esteem work tasks move` w: Move a task with its subtasks: a project, a section, a parent, an order
-- `esteem work tasks duplicate` w: Copy a task right after it, with its subtasks
+- `esteem work tasks duplicate` w: Copy a task with its subtasks: right after it or into another project
 - `esteem work tasks delete` w: Move tasks to the trash with their subtasks, one batch, for 30 days
 - `esteem work tasks trash list` r: The tasks in the trash, with the days each has left
 - `esteem work tasks trash restore` w: Bring a task back from the trash with its subtasks
@@ -81,6 +81,8 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work time trash restore` w: Bring an entry back from the trash
 - `esteem work time report` r: The summary: time by person, company, discipline, project; a column per period
 - `esteem work time export` r disk: A company's hours for an invoice: one row per entry, a CSV into OUT
+- `esteem work time bill` w: Mark a company's billable hours as billed by its act or invoice
+- `esteem work time unbill` w: Take the mark off every entry a paper billed: they are to bill again
 - `esteem work plan project` r: A project's weeks: people or roles by week, plan/fact; --tasks the tasks
 - `esteem work plan load` r: People's load by week: plan/available and load%, `!` = overloaded, days off
 - `esteem work plan week` r: One person's week: the norm minus days off, the plan by project, the tasks
@@ -115,7 +117,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work budget get` r: Hours by role: sold, planned, spent, left, overrun
 - `esteem work budget set` w: Type the hours by role by hand, or --clear them: --role RS-03=40h
 - `esteem work budget estimates list` r: The project's estimates: the source first
-- `esteem work budget estimates link` w: Link an approved estimate; the first link is the source
+- `esteem work budget estimates link` w: Link an estimate, approved or not; the first link is the source
 - `esteem work budget estimates unlink` w: Unlink an estimate; the source goes last
 - `esteem work sections list` r: The project's sections in order, with the open tasks hidden in each
 - `esteem work sections create` w: Add a section at the end of the project
@@ -128,6 +130,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work people absences create` w: Add an absence: yours, or anybody's for an Owner or an Admin
 - `esteem work people absences update` w: Change an absence's days or kind
 - `esteem work people absences delete` w: Delete an absence, for good
+- `esteem work people holidays list` r: The holidays of --from..--to, by date: id, date, name
+- `esteem work people holidays create` w: Add a holiday; one a date. [owner, admin]
+- `esteem work people holidays delete` w: Delete a holiday, for good. [owner, admin]
 - `esteem work views list` r: Your personal views and every shared one, by name
 - `esteem work views get` r: One view with its state; --json is the form --state reads
 - `esteem work views create` w: Save a view: a state file, the list flags written over it, or both
@@ -168,6 +173,6 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work settings streams set` w: Set the whole list: every key, in order; --rename old=new keeps one
 - `esteem work settings defaults get` r: The defaults and the timezone
 - `esteem work settings defaults set` w: Change only the settings named
-- `esteem account inbox list` r: Your notifications, newest first: assignments and mentions
+- `esteem account inbox list` r: Your notifications, newest first: assignments, mentions, comments on your tasks
 - `esteem account inbox read` w: Mark notifications read: ids, or --all
 - `esteem account inbox unread` r: The number of unread notifications
