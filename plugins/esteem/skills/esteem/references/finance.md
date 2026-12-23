@@ -92,6 +92,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem finance legal-entities create` w: Add a legal entity [finance admin]
 - `esteem finance legal-entities update` w: Change a legal entity's fields [finance admin]
 - `esteem finance legal-entities logo` w: The logo its papers print [finance admin]
+- `esteem finance legal-entities seal` w: The signature and the stamp of its sent papers [finance admin]
 - `esteem finance legal-entities close` w: Close an entity: out of new use, everything of it kept [finance admin]
 - `esteem finance legal-entities reopen` w: Reopen a closed legal entity [finance admin]
 - `esteem finance legal-entities purge` w: Remove an entity for good; refused while anything points at it [finance admin]

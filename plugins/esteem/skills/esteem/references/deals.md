@@ -107,13 +107,19 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents create` w: A new document, or a paper brought in with its number and status
 - `esteem deals documents import` w machine: Signed contracts with their papers from a TOML file, each whole or not
 - `esteem deals documents update` w: Change a draft (its pay term too), or correct a paper brought in
-- `esteem deals documents status` w: Move the status: draft, sent, signed, accepted, void
+- `esteem deals documents terms` w: A contract's terms: its end and renewal, how it is paid; a flag changes one
+- `esteem deals documents schedule` w: A statement of work's payment schedule, each line with its invoice; --set FILE
+- `esteem deals documents settlement` r: A reconciliation act's figures and what they leave out
+- `esteem deals documents operator` w: What Didox or Diadoc says of a paper that went out: its id, status, dates
+- `esteem deals documents export` r: The rows as a CSV to type into the operator's form
+- `esteem deals documents status` w: Move the status: draft, sent, signed, accepted, void; paid between our own
 - `esteem deals documents replace` w: A new draft in this one's place; this one goes void when it is signed
 - `esteem deals documents close` w: Close a partly paid invoice at the paid amount
 - `esteem deals documents delete` w: Delete a draft for good (its number goes back when it was the last)
 - `esteem deals documents sections list` r: A document's sections in their order: id, kind, on, title (--json: each whole)
 - `esteem deals documents sections create` w: Add a section of a kind: title, parties, text, rows, totals and more
 - `esteem deals documents sections set` w disk: Change a section whole from a file of its JSON; its id names it
+- `esteem deals documents sections picture` w disk: Put a file into a draft's `image` section: PNG, JPEG or SVG up to 5 MB
 - `esteem deals documents sections move` w: Move a section after another (--after unset = first)
 - `esteem deals documents sections delete` w: Remove a section
 - `esteem deals documents print` r disk: The document's PDF as the server lays it out; --svg its pages
@@ -144,7 +150,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals catalog services list` r: The groups and services, one line each
 - `esteem deals catalog services get` r: One group or service whole: every template and its role lines
 - `esteem deals catalog services create` w: Add a group or a service
-- `esteem deals catalog services update` w: Change a group's or service's parent, track, phase, code or name
+- `esteem deals catalog services update` w: Change a group's or service's parent, track, phase, codes or name
 - `esteem deals catalog services archive` w: Archive a group or service: out of the pickers, kept in estimates
 - `esteem deals catalog services unarchive` w: Bring an archived group or service back
 - `esteem deals catalog services delete` w: Move a group or service and its templates to the trash
@@ -190,7 +196,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals settings industries reorder` w: Set the order: every option of the list exactly once [admin]
 - `esteem deals settings doc-types list` r: Every one of them; DOCS = its live documents (an Owner or Admin sees the count)
 - `esteem deals settings doc-types set` w: A new type, or one changed by --id: only the flags given
-- `esteem deals settings doc-types delete` w: Remove an organisation's own type (the built-in five stay)
+- `esteem deals settings doc-types delete` w: Remove an organisation's own type (the built-in ones stay)
 - `esteem deals settings doc-templates list` r: The templates; DOCS = the live documents made from each
 - `esteem deals settings doc-templates get` r: One template: its sections, its design and text in each language
 - `esteem deals settings doc-templates set` w: A new template, or one changed by --id: only the flags given
