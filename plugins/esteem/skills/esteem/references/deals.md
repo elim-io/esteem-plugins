@@ -112,7 +112,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents settlement` r: A reconciliation act's figures and what they leave out
 - `esteem deals documents operator` w: What Didox or Diadoc says of a paper that went out: its id, status, dates
 - `esteem deals documents export` r: The rows as a CSV to type into the operator's form
-- `esteem deals documents status` w: Move the status: draft, sent, signed, accepted, void; paid between our own
+- `esteem deals documents status` w: Move the status; --obligation takes the debt Finance already holds
 - `esteem deals documents replace` w: A new draft in this one's place; this one goes void when it is signed
 - `esteem deals documents close` w: Close a partly paid invoice at the paid amount
 - `esteem deals documents delete` w: Delete a draft for good (its number goes back when it was the last)
