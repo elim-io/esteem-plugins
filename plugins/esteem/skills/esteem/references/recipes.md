@@ -9,13 +9,15 @@ write only after their yes; both may be run again: what is there already is left
 hours show as Estimated, not Sold.
 
 1. `esteem deals estimates list --search '<words>'`, then `esteem deals estimates get <est_> --grid`: the company, the
-   plan's rows (stage, group, description, hours by role), the periods. Leave out rows marked optional.
+   plan's rows (stage, group, description, hours by role), the periods. Leave out rows marked optional and rows of a
+   Budget resource (ad spend): their quantity is money, not hours.
 2. `esteem work projects list`: does the company have this project already? Then use it, never a second one.
 3. Show: the project's handle and lead, the tasks with their hours, who takes them. One task a plan row, its title
    as the row's group or description says it, its hours the sum of the row's roles. An assignee only where the
    person named one or the project's roster leaves no doubt; no invented due dates.
 4. After the yes:
-   - `esteem work projects create --name '<name>' --company <cmp_> --prefix <key> --stream <word> --lead <psn_> --yes`
+   - `esteem work projects create --prefix <key> --stream <word> --lead <psn_> --yes`: the prefix is the company's
+     (`esteem work settings prefixes list`) and gives the project its company and its name, the handle
    - `esteem work budget estimates link '<#handle>' <est_> --yes`
    - the tasks in a file, a quick-add line each (`Главная страница 40h +anna`), then
      `esteem work tasks create --file tasks.txt --project '<#handle>' --dry-run`, then the same with `--yes`

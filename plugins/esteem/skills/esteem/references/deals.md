@@ -121,6 +121,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents files get` r: One file by id or name: its link for 15 minutes, or the file into --out
 - `esteem deals documents files upload` w disk: Attach a file (the signed scan) to a document
 - `esteem deals documents files delete` w: Remove a file from the document
+- `esteem deals documents archive list` r: The archive, newest first, those with no date last
+- `esteem deals documents archive get` r: One paper: its links, its files by links of 15 minutes, the papers under it
+- `esteem deals documents archive import` w machine: Bring the archive in from a TOML file, in batches (Owner or Admin)
 - `esteem deals documents share` w: The public link (--open, --close), or share with an address
 - `esteem deals catalog resources list` r: The catalog's resources (roles) with their rates
 - `esteem deals catalog resources get` r: One resource by id
