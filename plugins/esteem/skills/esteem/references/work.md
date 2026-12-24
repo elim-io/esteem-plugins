@@ -173,6 +173,6 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem work settings streams set` w: Set the whole list: every key, in order; --rename old=new keeps one
 - `esteem work settings defaults get` r: The defaults and the timezone
 - `esteem work settings defaults set` w: Change only the settings named
-- `esteem account inbox list` r: Your notifications, newest first: assignments, mentions, comments on your tasks
+- `esteem account inbox list` r: Your notifications, newest first: assignments, mentions, comments
 - `esteem account inbox read` w: Mark notifications read: ids, or --all
 - `esteem account inbox unread` r: The number of unread notifications

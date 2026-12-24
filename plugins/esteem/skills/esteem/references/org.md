@@ -9,21 +9,37 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem org feed trash restore` w: Bring a post back from the trash
 - `esteem org feed pin` w: Pin a post on top of the feed, or --off. [owner, admin]
 - `esteem org feed react` w: Your reaction on a post, on or --off
-- `esteem org kb list` r: Articles, newest edit first: the published ones and the drafts you may read
-- `esteem org kb get` r: An article's Markdown on stdout, what it is on stderr; --json for all of it
-- `esteem org kb create` w: A new draft of yours in a collection
-- `esteem org kb update` w: Change an article, yours or any as an editor: only what you pass
-- `esteem org kb move` w: Move an article to another collection
-- `esteem org kb publish` w: Publish a draft: every member with the knowledge base reads it
-- `esteem org kb unpublish` w: Back to a draft
-- `esteem org kb duplicate` w: A draft copy of yours in the same collection, cover included
-- `esteem org kb delete` w: Move an article to the trash, for 30 days
-- `esteem org kb trash restore` w: Bring an article back from the trash
-- `esteem org kb bulk` w: One action over many articles, all or none; prints the command that undoes it
-- `esteem org kb collections list` r: Every collection with its published and draft counts
-- `esteem org kb collections create` w: A new collection
-- `esteem org kb collections rename` w: Rename it or change its icon
+- `esteem org kb tree` r: The collections and every page you read under them, as a tree
+- `esteem org kb list` r: Pages, newest edit first
+- `esteem org kb search` r: Pages by words, a match in the title first
+- `esteem org kb get` r: A page's Markdown on stdout, what it is on stderr; --json for all of it
+- `esteem org kb create` w: A new page in a collection or under another page, the last there
+- `esteem org kb update` w: Change a page: only what you pass
+- `esteem org kb move` w: Move pages with everything under them to a collection or under another page
+- `esteem org kb duplicate` w: Copy a page with everything under it, right after itself
+- `esteem org kb delete` w: Move pages with everything under them to the trash, for 30 days
+- `esteem org kb trash list` r: The pages deleted by themselves that you may bring back, newest first
+- `esteem org kb trash restore` w: Bring pages back with everything that went with them
+- `esteem org kb favorite` w: Keep a page among your favourites; --off takes it out
+- `esteem org kb access get` r: Who reads a collection or a page, and where the rights come from. [full access]
+- `esteem org kb access set` w: Replace the whole list: whoever is not named loses it. [full access]
+- `esteem org kb comments list` r: A page's threads, the open ones; --resolved for all of them
+- `esteem org kb comments create` w: Begin a thread on the page, or on words of its text with --on
+- `esteem org kb comments reply` w: Answer in a thread
+- `esteem org kb comments update` w: Rewrite a comment of yours
+- `esteem org kb comments delete` w: Delete a comment: yours, or any on a page you have whole
+- `esteem org kb comments resolve` w: Close a thread, or open it again with --reopen
+- `esteem org kb collections list` r: The collections you read: your level in each, how many pages you read there
+- `esteem org kb collections create` w: A new collection: closed, yours alone until you share it (`access set`)
+- `esteem org kb collections rename` w: Rename it, change its icon or its place among the others
 - `esteem org kb collections delete` w: Delete an empty collection for good, with its articles in the trash
+- `esteem org kb table rows` r: A table's rows: a table on the terminal, --csv or --json for all of them
+- `esteem org kb table fields` w: The columns; --file writes them whole, in the shape --json prints
+- `esteem org kb table set` w: Write values of rows: FIELD=VALUE for one row, --file for many
+- `esteem org kb table add` w: Add rows after the last: FIELD=VALUE for one, --file for many
+- `esteem org kb files list` r: A page's files: id, size, type, sides, name
+- `esteem org kb files upload` w disk: Put files into a page; prints the Markdown that shows each
+- `esteem org kb files get` r machine: Save a file of a page
 - `esteem org structure chart` r: Every member with their team, manager, title and the people under them
 - `esteem org structure teams list` r: Teams in creation order with their lead and size
 - `esteem org structure teams create` w: A new team; the lead joins it
