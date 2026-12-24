@@ -131,6 +131,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents archive get` r: One paper: its links, its files by links of 15 minutes, the papers under it
 - `esteem deals documents archive import` w machine: Bring the archive in from a TOML file, in batches (Owner or Admin)
 - `esteem deals documents share` w: The public link (--open, --close), or share with an address
+- `esteem deals documents parties create` w: Create a legal party for papers, its new company with it
 - `esteem deals catalog resources list` r: The catalog's resources (roles) with their rates
 - `esteem deals catalog resources get` r: One resource by id
 - `esteem deals catalog resources create` w: Add a resource to the catalog
@@ -196,7 +197,9 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals settings industries reorder` w: Set the order: every option of the list exactly once [admin]
 - `esteem deals settings doc-types list` r: Every one of them; DOCS = its live documents (an Owner or Admin sees the count)
 - `esteem deals settings doc-types set` w: A new type, or one changed by --id: only the flags given
-- `esteem deals settings doc-types delete` w: Remove an organisation's own type (the built-in ones stay)
+- `esteem deals settings doc-types reorder` w: Set their order: every id, first to last
+- `esteem deals settings doc-types duplicate` w: A copy of a type beside it, its templates with it (no --name = «<name> (копия)»)
+- `esteem deals settings doc-types delete` w: Remove a type with its templates
 - `esteem deals settings doc-templates list` r: The templates; DOCS = the live documents made from each
 - `esteem deals settings doc-templates get` r: One template: its sections, its design and text in each language
 - `esteem deals settings doc-templates set` w: A new template, or one changed by --id: only the flags given
