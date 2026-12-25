@@ -168,7 +168,7 @@ Pre-flight lint (free; each check is a known retry cause): run it on every promp
 
 ```toml
 [lint]
-refs = "@Image1, @Image2 ... named in the order the images go in (`first-frame=` first, then each `ref=`), each bound once (\"@Image1 is the woman\"); 4-5 references at most"
+refs = "@Image1, @Image2 ... named in the order the images go in, each bound once; seedance, omni and happywan start a clip either from frames (`first-frame=`, `last-frame=`) or from references (`ref=`, pictures and videos), never both: with a reference video the hero goes as a `ref=` picture (\"@Image1 is the woman\"); 4-5 references at most"
 camera = "one camera move per shot"
 early = "the key action happens in the shot's first 2 s"
 text = "no on-screen text, logo, UI or brand mark asked of the model; \"no subtitles, no logo, no text\" stated"

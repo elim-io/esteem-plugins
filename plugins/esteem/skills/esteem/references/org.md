@@ -46,7 +46,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem org structure teams update` w: Rename a team or change its lead; a new lead joins it
 - `esteem org structure teams delete` w: Delete a team for good: its people stay, teamless
 - `esteem org structure place` w: Place a member: team, who they report to, title. [owner, admin]
-- `esteem org structure suggest` r: A first structure drafted from confirmed hours; writes nothing. [owner, admin]
+- `esteem org structure suggest` r: A first structure drafted from confirmed hours; writes nothing. [owner]
 - `esteem org members list` r: Members: who they are, what their role bypasses, what they can reach
 - `esteem org members get` r: One member by user id, with every grant
 - `esteem org members invites list` r: Pending invites

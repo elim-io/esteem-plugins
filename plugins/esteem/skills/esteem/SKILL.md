@@ -107,7 +107,8 @@ it happens, in plain words; no `--yes`.
 ## When it fails
 
 - Not installed: `curl -fsSL https://cli.esteem.team/install.sh | bash` (Windows:
-  `irm https://cli.esteem.team/install.ps1 | iex`); the esteem-code plugin installs it on first use.
+  `irm https://cli.esteem.team/install.ps1 | iex`); the esteem-code plugin installs it on first use. Behind an allow list (a
+  cloud session) it needs cli.esteem.team, api.esteem.team and rest.api.esteem.team.
 - Not signed in: `esteem account status`, then `esteem account login` (a browser, nothing to paste).
 - An error names what to do: read it and retry once, do not explore. One line on stderr, `error: ...`, also under
   `--json`. Exit codes, every command: 1 failed, 2 usage, 3 unavailable (server or network), 4 not signed in, 5 not

@@ -4,17 +4,21 @@ Every rule of the spend gate (`references/generate.md`) holds here: an image run
 one line. Each run names its project (`--project <#handle>`, or the pulled project folder it runs in) and carries
 `--yes`.
 
-- `esteem station run <model> "<prompt>" count=<N> --project <#handle> --yes -o <dir>`: the draft; the files in `-o`,
-  one line of cost. `phase=final` the final; `ref=<file>` draws from a picture; `format=svg|gif|jpeg|webp`,
+- `esteem station run <model> "<prompt>" count=<N> --project <#handle> --yes -o <dir>`: the draft; the files in the
+  folder `-o`, or `-o hero.png` one named file (its extension is the format), and one line of cost; `ratio=9:16` the
+  shape at the draft's or the final's own size (instead of `size=WxH`). `phase=final` the final; `ref=<file>` draws from a picture; `format=svg|gif|jpeg|webp`,
   `background=transparent`. The model is always named ([which] below).
 - `esteem station run <model> "<change>" image=<file> --project <#handle> --yes -o <dir>`: an edit of local pictures
   (`image=` repeatable); `mask=<png>` (its transparent part is edited), or marks on the first image ([marks] below).
 - `esteem station run <model> --from prompts.csv --concurrency 4 --project <#handle> --yes -o out/`: a row a request
   (columns `prompt`, `model`, `size`, `quality`, `n`; `--column <name>` names the prompt's), the inputs given are
-  every row's defaults, one lease a model; a failed row is exit 3.
-- `esteem station run <model> "<prompt>" quality=<Q> size=<S> count=<N> phase=final --estimate --project <#handle>`:
-  what the request's lease would hold, free; `--max-cost <USD>` on a paid command stops it above that (exit 6,
+  every row's defaults, one lease a model; an `image=` or `ref=` goes with every row (one product in ten rooms, a
+  picture changed ten ways): a row with a picture of its own is a run of its own; a failed row is exit 3.
+- `esteem station run <model> "<prompt>" quality=<Q> size=<S> count=<N> phase=final --estimate`:
+  the price of this call on the last line, free, no project needed; `--max-cost <USD>` on a paid command stops it above that (exit 6,
   nothing spent).
+- `esteem station run upscale <file> [scale=4 | megapixels=16] --project <#handle> --yes -o <dir|file>`: a picture
+  larger, nothing redrawn, no prompt ($0.005-0.02 for most; [price] upscale).
 - What a model takes (its sizes, qualities, formats): `esteem station models <model>`; an input it does not take is
   refused by name before anything is asked (exit 2).
 
@@ -26,7 +30,7 @@ flow = "drafts first (2-4 variants, `count=4` or two models), the person picks, 
 judge = "judge a draft on composition, light, layout and room for text; not on spelling, faces or texture"
 override = "`size=` and `quality=` win over the lane; `quality=xhigh`/`max`/`auto`, seedream above 2.6 Mpx or banana 4K count as a final; `quality=low`/`medium` at 1536x1024 is the cheapest sketch"
 line = "every run prints `draft|final, N x $X = $Y (model, quality, size)`: repeat the price to the person, do not ask before running"
-fix = "wrong structure: regenerate; one wrong region: an edit (`image=`); only soft pixels: a final or an upscale"
+fix = "wrong structure: regenerate; one wrong region: an edit (`image=`); only soft pixels, the picture right: `run upscale` (a final redraws it)"
 marks = "several precise changes on one image: marks, [marks] below"
 cast = "a person who will be animated by seedance: seedream from text only, no `ref=`, no edit afterwards (`references/station-video-production.md`)"
 
@@ -39,6 +43,7 @@ seedream = "draft (`size=1K` or `1.5K`, or pixels of at most 2.6 Mpx: 1152x2048 
 banana = "banana (Nano Banana 3): 1K $0.034; draft and `phase=final` (2K) $0.050-0.058; 4K $0.113; `size=8K` $0.34 (plus 10-25% thinking tokens); banana-2.1 the same up to 4K"
 banana_pro = "2K $0.134"
 kling_image = "kling-image: draft 2K $0.063 (16:9 came out 2720x1536), `phase=final` 4K $0.094 (5440x3072), `size=8K` $0.157; each reference of an edit $0.003 once a call, whatever `count=`; PNG only; checked live 2026-11-23 (bills equal to these)"
+upscale = "p-image-upscale (`upscale`), by the result: to 4 megapixels $0.005, 8 $0.01, 16 $0.02, 32 $0.04, 64 $0.06, 128 $0.12; a side 2 (the default) to 16 times larger or `megapixels=N`; `detail=true` sharpens, `realism=true` changes more; the cheapest way from a picked draft to print or 4K, never the way to fix what is drawn wrong"
 edit = "a flare or sunburst edit adds each input picture's tokens, one per 32x32 patch up to 1536 a picture: a 1024x1024 photo about $0.01 more (the edit's own line with `--estimate` prices it: the picture is read); a markup layer adds nothing"
 max = "`quality=max` and 4K only for a final someone will look at full size; several drafts cost less than one `max`"
 
@@ -49,7 +54,7 @@ unsure = "unsure between two: run both drafts (seedream $0.020, sunburst $0.06) 
 same_person = "one person in a new scene from a `ref=` portrait (rerun 2026-12-14, ELIM-1906, one invented face, café, three-quarter view): sunburst kept the face closest (bone structure, freckles, hair), banana close with the clothes drifting, seedream the same type but a smaller, less certain face; for a likeness that matters: sunburst first, banana second; a draft of each when it decides the job"
 
 [task]  # first / second / do not use
-photo_edit = "edit a real photo, especially with people (extend the frame, upscale, new background): seedream; sunburst (no faces in focus); not flare, banana, banana-pro"
+photo_edit = "edit a real photo, especially with people (extend the frame, new background; larger alone is `run upscale`): seedream; sunburst (no faces in focus); not flare, banana, banana-pro"
 small_edit = "small edit of an interior or object (colour, one thing): seedream; banana-pro (keeps the view, shifts materials); not flare, sunburst"
 interior = "interior from scratch: seedream; sunburst; not flare"
 exterior = "exterior, street, facade from scratch: sunburst (from afar only); not seedream, banana, banana-pro"
