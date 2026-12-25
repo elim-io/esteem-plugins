@@ -207,5 +207,5 @@ What each takes: `esteem <command> --schema`.
 
 <!-- flags: written by cargo run --example skill, never by hand -->
 - `esteem station models`: `--limit` (`-n`), `--json`
-- `esteem station usage`: `--month`, `--by`, `--json`
+- `esteem station usage`: `--month`, `--day`, `--by`, `--json`
 <!-- /flags -->

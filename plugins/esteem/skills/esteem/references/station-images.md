@@ -11,9 +11,10 @@ one line. Each run names its project (`--project <#handle>`, or the pulled proje
 - `esteem station run <model> "<change>" image=<file> --project <#handle> --yes -o <dir>`: an edit of local pictures
   (`image=` repeatable); `mask=<png>` (its transparent part is edited), or marks on the first image ([marks] below).
 - `esteem station run <model> --from prompts.csv --concurrency 4 --project <#handle> --yes -o out/`: a row a request
-  (columns `prompt`, `model`, `size`, `quality`, `n`; `--column <name>` names the prompt's), the inputs given are
-  every row's defaults, one lease a model; an `image=` or `ref=` goes with every row (one product in ten rooms, a
-  picture changed ten ways): a row with a picture of its own is a run of its own; a failed row is exit 3.
+  (columns `prompt`, `image`, `ref`, `model`, `size`, `quality`, `n`; `--column <name>` names the prompt's), the
+  inputs given are every row's defaults. A row's own pictures go in its `image` or `ref` (`;` between several; ten
+  photos retouched one way), an `image=` or `ref=` on the command with every row (one product in ten rooms); many
+  edits = one such run, not many at once; a failed row is exit 3.
 - `esteem station run <model> "<prompt>" quality=<Q> size=<S> count=<N> phase=final --estimate`:
   the price of this call on the last line, free, no project needed; `--max-cost <USD>` on a paid command stops it above that (exit 6,
   nothing spent).

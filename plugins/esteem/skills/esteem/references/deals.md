@@ -25,6 +25,10 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals leads contacts link` w: Put an existing contact on a lead
 - `esteem deals leads contacts unlink` w: Take a contact off a lead (the person survives — they may be on other deals)
 - `esteem deals leads contacts set-default` w: Make one of a lead's contacts its primary — the one the deal's quick fields show
+- `esteem deals leads events list` r: List a lead's activity feed
+- `esteem deals leads events create` w: Add a manual note to a lead's feed
+- `esteem deals leads events update` w: Rewrite the text of one of YOUR notes
+- `esteem deals leads events delete` w: Delete a note: your own, or any as an Owner/Admin
 - `esteem deals leads files list` r: The files attached to a lead
 - `esteem deals leads files get` r: Download one file to disk
 - `esteem deals leads files upload` w disk: Attach a local file to a lead (10 MB at most)
@@ -124,7 +128,7 @@ Generated from the CLI by `cargo run --example skill`; edit the CLI's help, neve
 - `esteem deals documents sections delete` w: Remove a section
 - `esteem deals documents print` r disk: The document's PDF as the server lays it out; --svg its pages
 - `esteem deals documents files list` r: The document's files: id, name, size, when
-- `esteem deals documents files get` r: One file by id or name: its link for 15 minutes, or the file into --out
+- `esteem deals documents files get` r: One file by id or name: its link for 15 minutes, or the file into -o
 - `esteem deals documents files upload` w disk: Attach a file (the signed scan) to a document
 - `esteem deals documents files delete` w: Remove a file from the document
 - `esteem deals documents archive list` r: The archive, newest first, those with no date last

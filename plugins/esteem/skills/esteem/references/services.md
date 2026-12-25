@@ -35,7 +35,7 @@ They are short-named and do what no single request does. `guide` lists a service
   `channel name=site private=true people=@victor,@ov --yes`).
 - notion: `get` (a page as Markdown, a database as schema and rows), `find`, `pull` and `push` (edit a page as
   Markdown), `comments`.
-- google: `find`, `sheets read|write|tabs|model|set`, `docs read|import|update`, `calendar events`.
+- google: `find`, `sheets read|write|tabs|model|set`, `drive upload`, `docs read|import|update`, `calendar events`.
 - elapse (the person's tracked time): `today`, `report`, `uncategorized`, `export`.
 
 Every other method is the vendor's own name: `esteem dock slack conversations.info channel=C0123ABCD`,
@@ -52,6 +52,7 @@ Every other method is the vendor's own name: `esteem dock slack conversations.in
 - `slack channel` makes a channel once. When it says the channel is created but people were not added, run the line
   it gives; never create it again. A name two people share is refused with both: ask which one.
 - A Notion page is edited by `pull` then `push`: only the changed blocks are sent, the file and image lines stay
-  as they are; an empty page takes the whole text. `object_not_found` = the page is not shared with the connection.
+  as they are; an empty page takes the whole text. `object_not_found` = the page is of another workspace than the
+  connected one (`esteem dock list notion` names it, `esteem dock connect notion` again picks another), or is not shared.
 - A Sheet's range is quoted and names its tab: `range='Tab!A1:D'`.
 - Do not use the claude.ai Slack, Notion or Google MCP tools; this replaces them.
